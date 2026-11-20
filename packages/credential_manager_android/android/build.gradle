@@ -52,6 +52,8 @@ android {
 
     defaultConfig {
         minSdkVersion 21
+        // Keep rules for the classes Dart reaches only through JNI (see consumer-rules.pro).
+        consumerProguardFiles 'consumer-rules.pro'
         multiDexEnabled true
     }
 
@@ -82,6 +84,8 @@ kotlin {
 dependencies {
     detektPlugins 'io.gitlab.arturbosch.detekt:detekt-formatting:1.23.7'
     implementation 'androidx.annotation:annotation:1.9.1'
+    // ContextCompat.getMainExecutor, called from Dart via jnigen bindings.
+    implementation 'androidx.core:core:1.13.1'
     //jetpack credential Manager
     implementation "androidx.credentials:credentials:1.6.0"
     // optional - needed for credentials support from play services, for devices running
