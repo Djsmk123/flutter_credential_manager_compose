@@ -71,6 +71,53 @@ abstract final class AndroidErrors {
   static PlatformException invalidGoogleIdToken(String? details) =>
       PlatformException(code: '501', message: 'Received an invalid google id token response', details: details);
 
+  /// `prepareGetCredential` failed with something other than "no credentials".
+  static PlatformException prepareFailed(String? message) =>
+      PlatformException(code: '204', message: 'Credential preparation failed $message', details: message);
+
+  /// Google sign-in requested before a Google client id was provided to `init`.
+  static PlatformException googleClientNotInitialized() => PlatformException(
+        code: '503',
+        message: 'Google client is not initialized yet',
+        details: 'Check if Google credentials is provided',
+      );
+
+  /// Google sign-in requested on a device without Google Play Services.
+  static PlatformException playServicesUnavailable() => PlatformException(
+        code: '209',
+        message: 'Google Play Services not available',
+        details: 'Google Sign-In requires Google Play Services',
+      );
+
+  /// Google sign-in returned something other than a Google ID token.
+  static PlatformException invalidGoogleResponse() =>
+      PlatformException(code: '502', message: 'Invalid request', details: null);
+
+  /// Passkey creation on a device below Android 10 (API 29 and lower, as before).
+  static PlatformException passkeyUnsupported() => PlatformException(
+        code: '603',
+        message: 'Passkey is not supported on this device',
+        details: 'Android version is less than 10',
+      );
+
+  /// `createCredential` for a passkey failed.
+  static PlatformException savePasskey(CreateErrorKind kind, String? message) => switch (kind) {
+        CreateErrorKind.cancelled => PlatformException(
+            code: '601',
+            message: 'Save credentials operation was cancelled',
+            details: message,
+          ),
+        CreateErrorKind.other => PlatformException(
+            code: '602',
+            message: 'Failed to create passkey credentials',
+            details: message,
+          ),
+      };
+
+  /// `clearCredentialState` failed.
+  static PlatformException logoutFailed(String? message) =>
+      PlatformException(code: '701', message: 'Logout failed', details: message);
+
   /// Validates fetch options before any native call, mirroring the old Kotlin checks.
   static PlatformException? validateFetch({
     required bool passKey,

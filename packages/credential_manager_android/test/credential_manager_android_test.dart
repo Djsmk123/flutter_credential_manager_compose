@@ -1,68 +1,27 @@
-import 'dart:convert';
-
 import 'package:credential_manager_android/credential_manager_android.dart';
 import 'package:credential_manager_android/src/android_errors.dart';
 import 'package:credential_manager_platform_interface/credential_manager_platform_interface.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  TestWidgetsFlutterBinding.ensureInitialized();
-
-  const channel = MethodChannel('credential_manager_test');
-
-  tearDown(() {
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, null);
-  });
-
-  group('prepareCredentials (method channel, not yet ported)', () {
-    test('forwards fetch options', () async {
-      final calls = <MethodCall>[];
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
-        calls.add(call);
-        return true;
-      });
-
-      final manager = CredentialManagerAndroid(channel: channel);
-      expect(await manager.prepareCredentials(fetchOptions: FetchOptionsAndroid(passwordCredential: true)), isTrue);
-      expect(calls.single.method, 'prepare_credentials');
-      expect(jsonDecode((calls.single.arguments as Map<Object?, Object?>)['fetchOptions']! as String), {
-        'passKey': false,
-        'googleCredential': false,
-        'passwordCredential': true,
-      });
-    });
-
-    test('reports when native preparation is unsupported', () async {
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
-        channel,
-        (_) async => false,
-      );
-
-      final manager = CredentialManagerAndroid(channel: channel);
-      expect(await manager.prepareCredentials(fetchOptions: FetchOptionsAndroid(passwordCredential: true)), isFalse);
-    });
-  });
-
   group('getCredentials validation (runs before any JNI call)', () {
     test('no enabled option fails with 206', () async {
       await expectLater(
-        CredentialManagerAndroid(channel: channel).getCredentials(fetchOptions: FetchOptionsAndroid()),
+        CredentialManagerAndroid().getCredentials(fetchOptions: FetchOptionsAndroid()),
         throwsA(isA<CredentialException>().having((e) => e.code, 'code', 206)),
       );
     });
 
     test('Google option without a client id fails with 503', () async {
       await expectLater(
-        CredentialManagerAndroid(channel: channel)
-            .getCredentials(fetchOptions: FetchOptionsAndroid(googleCredential: true)),
+        CredentialManagerAndroid().getCredentials(fetchOptions: FetchOptionsAndroid(googleCredential: true)),
         throwsA(isA<CredentialException>().having((e) => e.code, 'code', 503)),
       );
     });
 
     test('passkey option without a request fails with 208', () async {
       await expectLater(
-        CredentialManagerAndroid(channel: channel).getCredentials(fetchOptions: FetchOptionsAndroid(passKey: true)),
+        CredentialManagerAndroid().getCredentials(fetchOptions: FetchOptionsAndroid(passKey: true)),
         throwsA(isA<CredentialException>().having((e) => e.code, 'code', 208)),
       );
     });
@@ -70,12 +29,40 @@ void main() {
 
   test('savePasswordCredentials rejects missing fields with 302', () async {
     await expectLater(
-      CredentialManagerAndroid(channel: channel).savePasswordCredentials(PasswordCredential(username: 'a')),
+      CredentialManagerAndroid().savePasswordCredentials(PasswordCredential(username: 'a')),
       throwsA(isA<CredentialException>().having((e) => e.code, 'code', 302)),
     );
   });
 
+  test('saveGoogleCredential without a Google client id fails with 503', () async {
+    await expectLater(
+      CredentialManagerAndroid().saveGoogleCredential(false),
+      throwsA(isA<CredentialException>().having((e) => e.code, 'code', 503)),
+    );
+  });
+
+  test('logout before init fails with 101', () async {
+    await expectLater(
+      CredentialManagerAndroid().logout(),
+      throwsA(isA<CredentialException>().having((e) => e.code, 'code', 101)),
+    );
+  });
+
   group('AndroidErrors', () {
+    test('passkey creation maps cancellation to 601 and other failures to 602', () {
+      expect(AndroidErrors.savePasskey(CreateErrorKind.cancelled, null).code, '601');
+      expect(AndroidErrors.savePasskey(CreateErrorKind.other, null).code, '602');
+    });
+
+    test('Google and logout specific codes', () {
+      expect(AndroidErrors.googleClientNotInitialized().code, '503');
+      expect(AndroidErrors.playServicesUnavailable().code, '209');
+      expect(AndroidErrors.invalidGoogleResponse().code, '502');
+      expect(AndroidErrors.passkeyUnsupported().code, '603');
+      expect(AndroidErrors.prepareFailed('x').code, '204');
+      expect(AndroidErrors.logoutFailed('x').code, '701');
+    });
+
     test('validateFetch reports Play Services missing as 209', () {
       final error = AndroidErrors.validateFetch(
         passKey: false,
