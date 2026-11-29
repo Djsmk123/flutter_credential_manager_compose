@@ -1,6 +1,6 @@
 // Regenerates lib/src/third_party/ios_bindings.g.dart and the Objective-C trampolines in
-// src/ios_bindings.m (compiled by hook/build.dart). Run on macOS with Xcode:
-//   dart run tool/ffigen.dart
+// src/ios_bindings.m (compiled by hook/build.dart). Run `make gen-ios` from the repo root (or
+// `dart run tool/ffigen.dart` here); macOS with Xcode only.
 import 'dart:io';
 
 import 'package:ffigen/ffigen.dart';

@@ -1,4 +1,23 @@
-# 4.0.0
+# 5.0.0
+- **Migration: AuthenticationServices is now called directly from Dart.** Passkey registration and sign-in
+  build `ASAuthorizationPlatformPublicKeyCredentialProvider` requests and drive `ASAuthorizationController`
+  from Dart through `ffigen` bindings (`package:objective_c`); the controller delegate and presentation anchor
+  are implemented in Dart. All Swift (`PasskeyService`, the register/authenticate controllers, request/response
+  models and error mapping) is removed, as is the `credential_manager` method channel. The native target is an
+  empty Objective-C plugin class, shared unchanged by CocoaPods and Swift Package Manager.
+- The generated Objective-C trampolines are compiled by a build hook (`hook/build.dart`) into a native-asset
+  framework, so their symbols stay exported in stripped App Store builds.
+- **Breaking:** requires Dart `>=3.10.0` / Flutter `>=3.38.0` (needed by `package:objective_c` and native
+  assets).
+- **Breaking:** `CredentialManagerIos()` no longer accepts a `channel:` argument or exposes `methodChannel`.
+- `logout()` now completes successfully as a no-op (iOS keeps no credential session); it previously threw
+  because no native handler existed.
+- `getCredentials` without a `passKeyOption` now throws `CredentialException` code `103` ("Not implemented")
+  instead of a missing-plugin error.
+- Passkey error codes and the registration/assertion response JSON are unchanged.
+- Bindings are regenerated with `make gen-ios` (`dart run tool/ffigen.dart`, macOS with Xcode).
+
+## 4.0.0
 - Bumped `credential_manager_platform_interface` to `^4.0.0` (required for `allowCredentials`)
 - Honor `allowCredentials` on passkey assertion requests: parses the WebAuthn `allowCredentials`
   descriptors into `PasskeyLoginRequest.allowCredentialIDs` and assigns `request.allowedCredentials`

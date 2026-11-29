@@ -1,6 +1,6 @@
 MELOS := PATH="$$PATH:$$HOME/.pub-cache/bin" melos
 
-.PHONY: bootstrap format format-check analyze lint-ios lint-android lint check pr-review
+.PHONY: bootstrap format format-check analyze lint-ios lint-android lint check gen-android gen-ios gen pr-review
 
 ## Install melos (if needed) and bootstrap the workspace
 bootstrap:
@@ -32,6 +32,18 @@ lint: lint-ios lint-android
 
 ## Run everything CI checks: format, analyze, and native lint
 check: format-check analyze lint
+
+## Regenerate the Android jnigen bindings (lib/src/third_party/android_bindings.g.dart). Needs the Android SDK + JDK;
+## jnigen resolves the Gradle classpath through the example app itself.
+gen-android:
+	cd packages/credential_manager_android && dart run tool/jnigen.dart
+
+## Regenerate the iOS ffigen bindings (lib/src/third_party/ios_bindings.g.dart + src/ios_bindings.m). macOS + Xcode only.
+gen-ios:
+	cd packages/credential_manager_ios && dart run tool/ffigen.dart
+
+## Regenerate all native-interop bindings, then reformat
+gen: gen-android gen-ios format
 
 ## Run the local AI PR reviewer against a PR number (requires gh, jq, claude). Usage: make pr-review PR=123 [DRY_RUN=1]
 pr-review:

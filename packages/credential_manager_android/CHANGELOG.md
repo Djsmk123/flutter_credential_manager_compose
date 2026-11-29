@@ -1,4 +1,22 @@
-# 4.1.0
+# 5.0.0
+- **Migration: Jetpack Credential Manager is now called directly from Dart.** `init`, `savePasswordCredentials`,
+  `getCredentials`, `prepareCredentials`, `saveGoogleCredential`, `savePasskeyCredentials` and `logout` build
+  `androidx.credentials` / Google Identity requests and handle their results in Dart through `jnigen`
+  bindings (`package:jni`). The Kotlin `CredentialManagerUtils`, its models and the `credential_manager`
+  method channel are removed; `CredentialManagerPlugin` is now an empty class kept only so Flutter includes
+  the Gradle project and its dependencies.
+- **Breaking:** requires Flutter `>=3.35.6` (needed by `package:jni` / `package:jni_flutter`).
+- **Breaking:** `CredentialManagerAndroid()` no longer accepts a `channel:` argument or exposes `methodChannel`
+  (there is no method channel any more).
+- Ships `consumer-rules.pro` so R8 keeps the `androidx.credentials`, Google Identity and Play Services classes
+  that are only reached from Dart through JNI. No ProGuard changes are needed in consuming apps.
+- Error codes are unchanged except: cancelling the dedicated Google sign-in flow (`saveGoogleCredential`) now
+  reports `201` ("Login canceled") instead of `204`; Google ID token credentials without a profile picture
+  now report `profilePictureUri: null` instead of the string `"null"`; code `204` details now carry the
+  native error message instead of a Kotlin stack trace.
+- Bindings are regenerated with `make gen-android` (`dart run tool/jnigen.dart`).
+
+## 4.1.0
 - Explicitly target JVM 17 for Kotlin to match Java compilation after the built-in Kotlin migration, fixing
   `compileDebugKotlin` failures for consuming apps that disable built-in Kotlin and run Gradle on JDK 21 or
   newer (Kotlin previously defaulted to targeting whichever JVM ran Gradle, instead of matching Java's JVM 17).

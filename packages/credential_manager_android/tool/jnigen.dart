@@ -1,8 +1,7 @@
 // Regenerates lib/src/third_party/android_bindings.g.dart: Dart bindings for the Jetpack Credential
-// Manager / Google Identity classes this package calls directly. Run from this package:
-//   dart run tool/jnigen.dart
-// The example app must have been built once (`flutter build apk` in ../credential_manager/example)
-// so jnigen can resolve the Gradle classpath.
+// Manager / Google Identity classes this package calls directly. Run `make gen-android` from the repo
+// root (or `dart run tool/jnigen.dart` here). jnigen resolves the Gradle classpath through the example
+// app (it runs `flutter build apk --config-only` there itself), so the Android SDK and a JDK are needed.
 import 'dart:io';
 
 import 'package:jnigen/jnigen.dart';
