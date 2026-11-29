@@ -1,5 +1,10 @@
 included:
   - ios/credential_manager_ios/Sources
+  - ios/credential_manager_ios/Package.swift
+
+# All passkey logic moved to Dart (ffigen bindings); the native target is Objective-C only, so
+# Package.swift may be the only Swift file. Don't fail the lint job when there is nothing else.
+allow_zero_lintable_files: true
 
 line_length:
   warning: 120

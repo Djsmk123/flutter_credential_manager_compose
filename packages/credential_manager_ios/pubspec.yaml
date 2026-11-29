@@ -5,8 +5,8 @@ homepage: https://djsmk123.github.io/flutter_credential_manager_compose
 repository: https://github.com/Djsmk123/flutter_credential_manager_compose$
 
 environment:
-  sdk: '>=3.5.0 <4.0.0'
-  flutter: '>=3.3.0'
+  sdk: '>=3.10.0 <4.0.0'
+  flutter: '>=3.38.0'
 
 resolution: workspace
 
@@ -15,11 +15,18 @@ dependencies:
     sdk: flutter
   credential_manager_platform_interface: ^4.0.0
   cbor: ^6.3.5
+  ffi: ^2.1.4
+  objective_c: ^9.6.4
+  # Build hook (hook/build.dart) compiling the ffigen trampolines into a native asset.
+  code_assets: ^2.2.0
+  hooks: ^2.2.0
+  native_toolchain_c: ^0.19.6
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0
+  ffigen: ^23.0.0
 
 flutter:
   plugin:
