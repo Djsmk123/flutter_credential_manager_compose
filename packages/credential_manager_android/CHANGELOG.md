@@ -8,8 +8,12 @@
 - **Breaking:** requires Flutter `>=3.35.6` (needed by `package:jni` / `package:jni_flutter`).
 - **Breaking:** `CredentialManagerAndroid()` no longer accepts a `channel:` argument or exposes `methodChannel`
   (there is no method channel any more).
-- Ships `consumer-rules.pro` so R8 keeps the `androidx.credentials`, Google Identity and Play Services classes
-  that are only reached from Dart through JNI. No ProGuard changes are needed in consuming apps.
+- Ships `consumer-rules.pro` so R8 keeps exactly the `androidx.credentials`, Google Identity and Play Services
+  classes the bindings call (they are only reached from Dart through JNI). The rules are generated from the
+  binding list, so the rest of those libraries can still be shrunk. No ProGuard changes are needed in consuming
+  apps.
+- `logout()` now discards a request prepared by `prepareCredentials`, so the next `getCredentials` never reuses
+  credentials prefetched before `clearCredentialState`. Call `prepareCredentials` again after logging out.
 - Error codes are unchanged except: cancelling the dedicated Google sign-in flow (`saveGoogleCredential`) now
   reports `201` ("Login canceled") instead of `204`; Google ID token credentials without a profile picture
   now report `profilePictureUri: null` instead of the string `"null"`; code `204` details now carry the
