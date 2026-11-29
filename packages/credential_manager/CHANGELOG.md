@@ -5,6 +5,8 @@
   call Jetpack Credential Manager / AuthenticationServices directly from Dart via `jnigen` / `ffigen` instead
   of Kotlin/Swift method channels. See their CHANGELOGs for the small error-code and behaviour differences.
 - **Breaking:** requires Dart `>=3.10.0` / Flutter `>=3.38.0` (inherited from `credential_manager_ios`).
+- The Android and iOS implementations are now imported only where `dart:ffi` exists, so web builds never
+  compile `package:jni` / `package:objective_c`.
 - No changes to this package's own public Dart API.
 
 ## 5.1.0
