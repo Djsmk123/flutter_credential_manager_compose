@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:credential_manager/credential_manager.dart';
 import 'package:credential_manager_example/home_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:developer';
 
 // Provide at build/run time, e.g.:

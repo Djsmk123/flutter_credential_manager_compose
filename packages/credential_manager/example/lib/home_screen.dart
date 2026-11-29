@@ -3,7 +3,7 @@
 import 'package:credential_manager/credential_manager.dart';
 import 'package:credential_manager_example/main.dart';
 import 'package:credential_manager_example/widgets/json_viewer.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum Credential { password, passkey, google }
 
