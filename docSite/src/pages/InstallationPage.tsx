@@ -32,6 +32,13 @@ const InstallationPage = () => {
         />
       </div>
       
+      <div className="my-8 p-4 border-l-4 border-blue-500 bg-blue-50 dark:bg-blue-900/20 dark:border-blue-700 rounded-r-md">
+        <h3 className="font-medium text-blue-800 dark:text-blue-300 mb-2">Requirements</h3>
+        <p className="text-blue-700 dark:text-blue-200">
+          From <code>credential_manager</code> 6.0.0 the plugin calls Jetpack Credential Manager (Android) and AuthenticationServices (iOS) directly from Dart, with no Kotlin or Swift code. This needs Dart <code>3.10</code> / Flutter <code>3.38</code> or newer. Stay on <code>credential_manager: ^5.1.0</code> if you can't upgrade Flutter yet.
+        </p>
+      </div>
+
       <div className="my-8 p-4 border-l-4 border-amber-500 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-700 rounded-r-md">
         <h3 className="font-medium text-amber-800 dark:text-amber-300 mb-2">Targeting Web?</h3>
         <p className="text-amber-700 dark:text-amber-200">

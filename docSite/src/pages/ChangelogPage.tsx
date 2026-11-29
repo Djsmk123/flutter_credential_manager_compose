@@ -6,6 +6,22 @@
 
 const changelog = [
   {
+    version: "6.0.0",
+    items: [
+      <>Bumped <code>credential_manager_android</code> to <code>^5.0.0</code> and <code>credential_manager_ios</code> to <code>^5.0.0</code>: both platforms now call Jetpack Credential Manager / AuthenticationServices directly from Dart via <code>jnigen</code> / <code>ffigen</code> instead of Kotlin/Swift method channels. See their CHANGELOGs for the small error-code and behaviour differences.</>,
+      <><strong>Breaking:</strong> requires Dart <code>&gt;=3.10.0</code> / Flutter <code>&gt;=3.38.0</code> (inherited from <code>credential_manager_ios</code>).</>,
+      "No changes to this package's own public Dart API.",
+    ],
+  },
+  {
+    version: "5.1.0",
+    items: [
+      <>Bumped <code>credential_manager_android</code> to <code>^4.1.0</code>, fixing <code>compileDebugKotlin</code> failures for consuming apps that disable built-in Kotlin and run Gradle on JDK 21+.</>,
+      <>Documented the remainder of this package's public API (<code>CredentialManagerPlatformManager</code>, <code>EncryptData</code>, and a library-level doc comment).</>,
+      "No breaking changes to this package's own public Dart API.",
+    ],
+  },
+  {
     version: "5.0.0",
     items: [
       <>Bumped <code>credential_manager_platform_interface</code>, <code>credential_manager_android</code>, and <code>credential_manager_ios</code> to <code>^4.0.0</code>, and <code>credential_manager_web</code> to <code>^2.3.0</code>.</>,

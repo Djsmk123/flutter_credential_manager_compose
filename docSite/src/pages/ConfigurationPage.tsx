@@ -19,7 +19,12 @@ const ConfigurationPage = () => {
 
       <h3 className="mt-6 mb-2">Proguard Rules</h3>
 
-      <p className="mb-2">Create or update <code>android/app/proguard-rules.pro</code>:</p>
+      <p className="mb-2">
+        From 6.0.0 the plugin calls <code>androidx.credentials</code> and Google Identity from Dart through JNI, and
+        ships its own consumer R8 rules that keep exactly the classes it calls. You don't need to add rules for
+        those. Keep the Play Services provider, which Credential Manager loads by reflection, in{' '}
+        <code>android/app/proguard-rules.pro</code>:
+      </p>
       <CodeBlock
         code={`-if class androidx.credentials.CredentialManager
 -keep class androidx.credentials.playservices.** {
@@ -117,6 +122,13 @@ Allow: /.well-known/`}
       </p>
 
       <h3 className="mt-6 mb-2">Swift Package Manager (SPM) Support</h3>
+
+      <p className="mb-4">
+        From 6.0.0 the passkey flow runs in Dart and calls AuthenticationServices directly through{' '}
+        <code>ffigen</code> bindings; the plugin no longer contains Swift code. A small native library with the
+        binding glue is built automatically by a Dart build hook during <code>flutter build</code>, so there is no
+        extra setup. SPM and CocoaPods both keep working as described below.
+      </p>
 
       <p className="mb-4">
         Starting with version 3.0.0, <code>credential_manager_ios</code> ships a <code>Package.swift</code> alongside
