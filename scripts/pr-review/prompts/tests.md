@@ -9,8 +9,10 @@ the diff:
   justification in the diff.
 - Mismatches between what a test claims to verify (its name/description) and what it actually
   asserts.
-- For native code changes (Kotlin/Swift), missing coverage for the new code path in the
-  package's existing unit test suite, where one exists.
+- Platform logic now lives in Dart (JNI/FFI), so the pure-Dart parts are unit-testable without a
+  device: error-code mapping (`AndroidErrors`, `mapAuthorizationError`), validation
+  (`validateFetch`), and request/response JSON (`passkey_support.dart`). Flag new branches there
+  without a test. Don't ask for tests that would need a real JVM/ObjC runtime.
 
 Do not raise correctness, security, or style findings — leave those to other specialists. If
 the diff has adequate coverage for its risk level, or touches no testable logic, return `[]`.

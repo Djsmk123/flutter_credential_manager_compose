@@ -48,7 +48,8 @@ gen-ios:
 ## Regenerate all native-interop bindings, then reformat
 gen: gen-android gen-ios format
 
-## Run the local AI PR reviewer against a PR number (requires gh, jq, claude). Usage: make pr-review PR=123 [DRY_RUN=1]
+## Run the local AI PR reviewer against a PR number (requires gh, jq, perl, claude).
+## Usage: make pr-review PR=123 [DRY_RUN=1] [KEEP=1]   (REVIEW_MODEL=<model> to override the model)
 pr-review:
-	@if [ -z "$(PR)" ]; then echo "usage: make pr-review PR=<number> [DRY_RUN=1]" >&2; exit 1; fi
-	scripts/pr-review/review.sh $(PR) $(if $(DRY_RUN),--dry-run,)
+	@if [ -z "$(PR)" ]; then echo "usage: make pr-review PR=<number> [DRY_RUN=1] [KEEP=1]" >&2; exit 1; fi
+	scripts/pr-review/review.sh $(PR) $(if $(DRY_RUN),--dry-run,) $(if $(KEEP),--keep,)
