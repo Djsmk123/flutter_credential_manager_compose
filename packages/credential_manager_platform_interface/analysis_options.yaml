@@ -16,4 +16,13 @@ linter:
     - prefer_final_fields
     - prefer_single_quotes
     - unawaited_futures
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
 

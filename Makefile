@@ -1,4 +1,7 @@
-MELOS := PATH="$$PATH:$$HOME/.pub-cache/bin" melos
+# Git exports GIT_DIR/GIT_INDEX_FILE/GIT_WORK_TREE to hooks (always GIT_DIR in a linked worktree). Flutter's own
+# version check is a git query against the SDK checkout, so an inherited GIT_DIR makes it report 0.0.0-unknown
+# and pub resolution fails; clear them so the pre-commit hooks behave like a normal shell.
+MELOS := env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE PATH="$$PATH:$$HOME/.pub-cache/bin" melos
 
 .PHONY: bootstrap format format-check analyze lint-ios lint-android lint check gen-android gen-ios gen pr-review
 
