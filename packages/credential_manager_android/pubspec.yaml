@@ -1,20 +1,23 @@
 name: credential_manager_android
 description: Android implementation of the credential_manager plugin using Jetpack Credential Manager API.
-version: 4.1.0
+version: 5.0.0
 homepage: https://djsmk123.github.io/flutter_credential_manager_compose
 repository: https://github.com/Djsmk123/flutter_credential_manager_compose
 environment:
   sdk: '>=3.5.0 <4.0.0'
-  flutter: '>=3.3.0'
+  flutter: '>=3.35.6'
 resolution: workspace
 dependencies:
   flutter:
     sdk: flutter
   credential_manager_platform_interface: ^4.0.0
+  jni: ^1.2.1
+  jni_flutter: ^1.1.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0
+  jnigen: ^1.1.0
 
 flutter:
   plugin:

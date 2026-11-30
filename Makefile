@@ -1,6 +1,9 @@
-MELOS := PATH="$$PATH:$$HOME/.pub-cache/bin" melos
+# Git exports GIT_DIR/GIT_INDEX_FILE/GIT_WORK_TREE to hooks (always GIT_DIR in a linked worktree). Flutter's own
+# version check is a git query against the SDK checkout, so an inherited GIT_DIR makes it report 0.0.0-unknown
+# and pub resolution fails; clear them so the pre-commit hooks behave like a normal shell.
+MELOS := env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE PATH="$$PATH:$$HOME/.pub-cache/bin" melos
 
-.PHONY: bootstrap format format-check analyze lint-ios lint-android lint check pr-review
+.PHONY: bootstrap format format-check analyze lint-ios lint-android lint check gen-android gen-ios gen pr-review
 
 ## Install melos (if needed) and bootstrap the workspace
 bootstrap:
@@ -33,7 +36,20 @@ lint: lint-ios lint-android
 ## Run everything CI checks: format, analyze, and native lint
 check: format-check analyze lint
 
-## Run the local AI PR reviewer against a PR number (requires gh, jq, claude). Usage: make pr-review PR=123 [DRY_RUN=1]
+## Regenerate the Android jnigen bindings (lib/src/third_party/android_bindings.g.dart). Needs the Android SDK + JDK;
+## jnigen resolves the Gradle classpath through the example app itself.
+gen-android:
+	cd packages/credential_manager_android && dart run tool/jnigen.dart
+
+## Regenerate the iOS ffigen bindings (lib/src/third_party/ios_bindings.g.dart + src/ios_bindings.m). macOS + Xcode only.
+gen-ios:
+	cd packages/credential_manager_ios && dart run tool/ffigen.dart
+
+## Regenerate all native-interop bindings, then reformat
+gen: gen-android gen-ios format
+
+## Run the local AI PR reviewer against a PR number (requires gh, jq, perl, claude).
+## Usage: make pr-review PR=123 [DRY_RUN=1] [KEEP=1]   (REVIEW_MODEL=<model> to override the model)
 pr-review:
-	@if [ -z "$(PR)" ]; then echo "usage: make pr-review PR=<number> [DRY_RUN=1]" >&2; exit 1; fi
-	scripts/pr-review/review.sh $(PR) $(if $(DRY_RUN),--dry-run,)
+	@if [ -z "$(PR)" ]; then echo "usage: make pr-review PR=<number> [DRY_RUN=1] [KEEP=1]" >&2; exit 1; fi
+	scripts/pr-review/review.sh $(PR) $(if $(DRY_RUN),--dry-run,) $(if $(KEEP),--keep,)

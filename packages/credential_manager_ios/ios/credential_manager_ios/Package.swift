@@ -11,9 +11,17 @@ let package = Package(
     ],
     dependencies: [],
     targets: [
+        // Only an empty FlutterPlugin class. All passkey logic is in Dart; the ffigen trampolines
+        // are compiled by the package's build hook (hook/build.dart) as a native asset.
         .target(
             name: "credential_manager_ios",
-            dependencies: []
+            dependencies: [],
+            publicHeadersPath: "include",
+            // Dart looks up AuthenticationServices/UIKit classes at runtime, so the app must link them.
+            linkerSettings: [
+                .linkedFramework("AuthenticationServices"),
+                .linkedFramework("UIKit")
+            ]
         )
     ]
 )

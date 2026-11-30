@@ -26,7 +26,7 @@ apply plugin: 'io.gitlab.arturbosch.detekt'
 detekt {
     config.setFrom(files("$projectDir/detekt.yml"))
     buildUponDefaultConfig = true
-    source.setFrom(files("src/main/kotlin", "src/test/kotlin"))
+    source.setFrom(files("src/main/kotlin"))
 }
 
 tasks.withType(io.gitlab.arturbosch.detekt.Detekt).configureEach {
@@ -47,30 +47,15 @@ android {
 
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
-        test.java.srcDirs += 'src/test/kotlin'
     }
 
     defaultConfig {
         minSdkVersion 21
+        // Keep rules for the classes Dart reaches only through JNI (see consumer-rules.pro).
+        consumerProguardFiles 'consumer-rules.pro'
         multiDexEnabled true
     }
 
-    dependencies {
-        testImplementation 'org.jetbrains.kotlin:kotlin-test'
-        testImplementation 'org.mockito:mockito-core:5.18.0'
-    }
-
-    testOptions {
-        unitTests.all {
-            useJUnitPlatform()
-
-            testLogging {
-                events "passed", "skipped", "failed", "standardOut", "standardError"
-                outputs.upToDateWhen { false }
-                showStandardStreams = true
-            }
-        }
-    }
 }
 
 kotlin {
@@ -82,6 +67,8 @@ kotlin {
 dependencies {
     detektPlugins 'io.gitlab.arturbosch.detekt:detekt-formatting:1.23.7'
     implementation 'androidx.annotation:annotation:1.9.1'
+    // ContextCompat.getMainExecutor, called from Dart via jnigen bindings.
+    implementation 'androidx.core:core:1.13.1'
     //jetpack credential Manager
     implementation "androidx.credentials:credentials:1.6.0"
     // optional - needed for credentials support from play services, for devices running
@@ -89,8 +76,6 @@ dependencies {
     implementation "androidx.credentials:credentials-play-services-auth:1.6.0"
     //For google sign in
     implementation "com.google.android.libraries.identity.googleid:googleid:1.1.1"
-    //Co-routine
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
     // Google Play Services availability check
     implementation "com.google.android.gms:play-services-base:18.9.0"
    // implementation files('/Users/mobin/development/flutter/bin/cache/artifacts/engine/android-arm64/flutter.jar')

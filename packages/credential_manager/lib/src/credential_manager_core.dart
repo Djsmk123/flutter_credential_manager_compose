@@ -1,8 +1,9 @@
 import 'package:credential_manager/credential_manager.dart';
 
-// Import platform-specific plugin registration classes
-import 'package:credential_manager_android/credential_manager_android.dart' as android_plugin;
-import 'package:credential_manager_ios/credential_manager_ios.dart' as ios_plugin;
+// The Android and iOS implementations call the platform APIs through dart:ffi (package:jni /
+// package:objective_c), which doesn't exist on the web. Import their registration only where dart:ffi
+// does, so web builds never compile them.
+import 'native_registration_stub.dart' if (dart.library.ffi) 'native_registration_ffi.dart' as native_registration;
 
 // `credential_manager_web` uses dart:js_interop, which only resolves when
 // compiling for the web target. Swap in the real registration only there so
@@ -24,9 +25,9 @@ class CredentialManager {
   /// class (see docs linked in the class comment).
   CredentialManager() {
     if (CredentialManagerPlatformManager.instance.isAndroid) {
-      android_plugin.CredentialManagerAndroidPlugin.registerWith();
+      native_registration.registerAndroidPlugin();
     } else if (CredentialManagerPlatformManager.instance.isIOS) {
-      ios_plugin.CredentialManagerIosPlugin.registerWith();
+      native_registration.registerIosPlugin();
     } else if (CredentialManagerPlatformManager.instance.isWeb) {
       web_registration.registerWebPlugin();
     }
