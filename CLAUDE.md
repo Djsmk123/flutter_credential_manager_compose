@@ -28,7 +28,9 @@ credential_manager_android   credential_manager_ios                 v3.0.1
 
 - **Melos** (`^8.1.0`) — config lives in root `pubspec.yaml`'s `melos:` key (melos 8 dropped
   standalone `melos.yaml`); package list comes from the native `workspace:` field. Each member
-  package has `resolution: workspace` and `sdk: '>=3.5.0 <4.0.0'`.
+  package has `resolution: workspace` and `sdk: '>=3.5.0 <4.0.0'`, except `credential_manager_ios`
+  (and the umbrella `credential_manager`, which depends on it) at `sdk: '>=3.10.0 <4.0.0'`: its
+  ffigen bindings are compiled by a `hook/build.dart` native-assets build hook, which needs Dart 3.10.
 - **Makefile** (root) wraps melos + native linters so local dev, pre-commit, and CI run the
   exact same commands:
   - `make bootstrap` — activate melos + `melos bootstrap`

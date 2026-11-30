@@ -14,6 +14,8 @@
   because no native handler existed.
 - `getCredentials` without a `passKeyOption` now throws `CredentialException` code `103` ("Not implemented")
   instead of a missing-plugin error.
+- The passkey sheet's presentation anchor keeps the Swift fallbacks: a connected scene's key/first window,
+  then the app delegate's `window` (add-to-app hosts, calls before a scene is active), then a new `UIWindow`.
 - Passkey error codes and the registration/assertion response JSON are unchanged.
 - Bindings are regenerated with `make gen-ios` (`dart run tool/ffigen.dart`, macOS with Xcode).
 

@@ -36,16 +36,18 @@ const _protocols = {
   'ASPublicKeyCredential',
   'ASAuthorizationProvider',
   'ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequest',
+  'UIApplicationDelegate',
 };
 
-/// Members we actually call, per interface. Interfaces not listed keep all members.
+/// Members we actually call, per interface or protocol. Those not listed keep all members.
 const _members = <String, Set<String>>{
   'UIApplication': {'sharedApplication', 'connectedScenes', 'delegate'},
   'UIWindowScene': {'windows', 'keyWindow'},
-  'UIWindow': {'isKeyWindow'},
+  'UIWindow': {'isKeyWindow', 'alloc', 'init'},
   'UIView': {},
   'UIResponder': {},
   'UIScene': {},
+  'UIApplicationDelegate': {'window'},
 };
 
 Future<void> main() async {
@@ -74,6 +76,7 @@ Future<void> main() async {
           final owner = switch (parent) {
             ObjCInterface() => parent.originalName,
             ObjCCategory() => parent.interface.originalName,
+            ObjCProtocol() => parent.originalName,
             _ => null,
           };
           final allowed = _members[owner];

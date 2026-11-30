@@ -4864,6 +4864,107 @@ extension ObjCBlock_NSData_ffiVoid$1$CallExtension on objc.ObjCBlock<objc.NSData
   }
 }
 
+/// Construction methods for `objc.ObjCBlock<UIWindow? Function(ffi.Pointer<ffi.Void>)>`.
+abstract final class ObjCBlock_UIWindow_ffiVoid {
+  /// Returns a block that wraps the given raw block pointer.
+  static objc.ObjCBlock<UIWindow? Function(ffi.Pointer<ffi.Void>)> fromPointer(
+    ffi.Pointer<objc.ObjCBlockImpl> pointer, {
+    bool retain = false,
+    bool release = false,
+  }) => objc.ObjCBlock<UIWindow? Function(ffi.Pointer<ffi.Void>)>(pointer, retain: retain, release: release);
+
+  /// Creates a block from a C function pointer.
+  ///
+  /// This block must be invoked by native code running on the same thread as
+  /// the isolate that registered it. Invoking the block on the wrong thread
+  /// will result in a crash.
+  static objc.ObjCBlock<UIWindow? Function(ffi.Pointer<ffi.Void>)> fromFunctionPointer(
+    ffi.Pointer<ffi.NativeFunction<ffi.Pointer<objc.ObjCObjectImpl> Function(ffi.Pointer<ffi.Void> arg0)>> ptr,
+  ) => objc.ObjCBlock<UIWindow? Function(ffi.Pointer<ffi.Void>)>(
+    objc.newPointerBlock(_fnPtrCallable, ptr.cast()),
+    retain: false,
+    release: true,
+  );
+
+  /// Creates a block from a Dart function.
+  ///
+  /// This block must be invoked by native code running on the same thread as
+  /// the isolate that registered it. Invoking the block on the wrong thread
+  /// will result in a crash.
+  ///
+  /// If `keepIsolateAlive` is true, this block will keep this isolate alive
+  /// until it is garbage collected by both Dart and ObjC.
+  static objc.ObjCBlock<UIWindow? Function(ffi.Pointer<ffi.Void>)> fromFunction(
+    UIWindow? Function(ffi.Pointer<ffi.Void>) fn, {
+    bool keepIsolateAlive = true,
+  }) => objc.ObjCBlock<UIWindow? Function(ffi.Pointer<ffi.Void>)>(
+    objc.newClosureBlock(_closureCallable, (ffi.Pointer<ffi.Void> arg0) {
+      final _$$ref = fn(arg0)?.ref;
+      return _$$ref?.retainAndAutorelease() ?? ffi.nullptr;
+    }, keepIsolateAlive),
+    retain: false,
+    release: true,
+  );
+
+  static ffi.Pointer<objc.ObjCObjectImpl> _fnPtrTrampoline(
+    ffi.Pointer<objc.ObjCBlockImpl> block,
+    ffi.Pointer<ffi.Void> arg0,
+  ) => block.ref.target
+      .cast<ffi.NativeFunction<ffi.Pointer<objc.ObjCObjectImpl> Function(ffi.Pointer<ffi.Void> arg0)>>()
+      .asFunction<ffi.Pointer<objc.ObjCObjectImpl> Function(ffi.Pointer<ffi.Void>)>()(arg0);
+  static ffi.Pointer<ffi.Void> _fnPtrCallable =
+      ffi.Pointer.fromFunction<
+            ffi.Pointer<objc.ObjCObjectImpl> Function(ffi.Pointer<objc.ObjCBlockImpl>, ffi.Pointer<ffi.Void>)
+          >(_fnPtrTrampoline)
+          .cast();
+  static ffi.Pointer<objc.ObjCObjectImpl> _closureTrampoline(
+    ffi.Pointer<objc.ObjCBlockImpl> block,
+    ffi.Pointer<ffi.Void> arg0,
+  ) => (objc.getBlockClosure(block) as ffi.Pointer<objc.ObjCObjectImpl> Function(ffi.Pointer<ffi.Void>))(arg0);
+  static ffi.Pointer<ffi.Void> _closureCallable =
+      ffi.Pointer.fromFunction<
+            ffi.Pointer<objc.ObjCObjectImpl> Function(ffi.Pointer<objc.ObjCBlockImpl>, ffi.Pointer<ffi.Void>)
+          >(_closureTrampoline)
+          .cast();
+}
+
+/// Call operator for `objc.ObjCBlock<UIWindow? Function(ffi.Pointer<ffi.Void>)>`.
+extension ObjCBlock_UIWindow_ffiVoid$CallExtension on objc.ObjCBlock<UIWindow? Function(ffi.Pointer<ffi.Void>)> {
+  UIWindow? call(ffi.Pointer<ffi.Void> arg0) {
+    return ref.pointer.ref.invoke
+                .cast<
+                  ffi.NativeFunction<
+                    ffi.Pointer<objc.ObjCObjectImpl> Function(
+                      ffi.Pointer<objc.ObjCBlockImpl> block,
+                      ffi.Pointer<ffi.Void> arg0,
+                    )
+                  >
+                >()
+                .asFunction<
+                  ffi.Pointer<objc.ObjCObjectImpl> Function(ffi.Pointer<objc.ObjCBlockImpl>, ffi.Pointer<ffi.Void>)
+                >()(ref.pointer, arg0)
+                .address ==
+            0
+        ? null
+        : UIWindow.fromPointer(
+            ref.pointer.ref.invoke
+                .cast<
+                  ffi.NativeFunction<
+                    ffi.Pointer<objc.ObjCObjectImpl> Function(
+                      ffi.Pointer<objc.ObjCBlockImpl> block,
+                      ffi.Pointer<ffi.Void> arg0,
+                    )
+                  >
+                >()
+                .asFunction<
+                  ffi.Pointer<objc.ObjCObjectImpl> Function(ffi.Pointer<objc.ObjCBlockImpl>, ffi.Pointer<ffi.Void>)
+                >()(ref.pointer, arg0),
+            retain: true,
+            release: true,
+          );
+  }
+}
+
 /// Construction methods for `objc.ObjCBlock<ffi.Bool Function(ffi.Pointer<ffi.Void>)>`.
 abstract final class ObjCBlock_bool_ffiVoid {
   /// Returns a block that wraps the given raw block pointer.
@@ -6303,9 +6404,6 @@ extension UIApplication$Methods on UIApplication {
   }
 }
 
-/// WARNING: UIApplicationDelegate is a stub. To generate bindings for this class, include
-/// UIApplicationDelegate in your config's objc-protocols list.
-///
 /// UIApplicationDelegate
 extension type UIApplicationDelegate._(objc.ObjCProtocol object$) implements objc.ObjCProtocol, objc.NSObjectProtocol {
   /// Constructs a [UIApplicationDelegate] that points to the same underlying object as [other].
@@ -6314,6 +6412,73 @@ extension type UIApplicationDelegate._(objc.ObjCProtocol object$) implements obj
   /// Constructs a [UIApplicationDelegate] that wraps the given raw object pointer.
   UIApplicationDelegate.fromPointer(ffi.Pointer<objc.ObjCObjectImpl> other, {bool retain = false, bool release = false})
     : object$ = objc.ObjCProtocol(other, retain: retain, release: release);
+
+  /// Returns whether [obj] is an instance of [UIApplicationDelegate].
+  static bool conformsTo(objc.ObjCObject obj) {
+    return _objc_msgSend_e3qsqz(obj.ref.pointer, _sel_conformsToProtocol_, _protocol_UIApplicationDelegate);
+  }
+}
+
+extension UIApplicationDelegate$Methods on UIApplicationDelegate {
+  /// window
+  UIWindow? get window {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal('UIApplicationDelegate.window', iOS: (false, (5, 0, 0)));
+    if (!objc.respondsToSelector(_$$ref.pointer, _sel_window)) {
+      throw objc.UnimplementedOptionalMethodException('UIApplicationDelegate', 'window');
+    }
+    final $ret = _objc_msgSend_151sglz(_$$ref.pointer, _sel_window);
+    return $ret.address == 0 ? null : UIWindow.fromPointer($ret, retain: true, release: true);
+  }
+}
+
+interface class UIApplicationDelegate$Builder {
+  /// Returns the [objc.Protocol] object for this protocol.
+  static objc.Protocol get $protocol => objc.Protocol.fromPointer(_protocol_UIApplicationDelegate.cast());
+
+  /// Builds an object that implements the UIApplicationDelegate protocol. To implement
+  /// multiple protocols, use [addToBuilder] or [objc.ObjCProtocolBuilder] directly.
+  ///
+  /// If `$keepIsolateAlive` is true, this protocol will keep this isolate
+  /// alive until it is garbage collected by both Dart and ObjC.
+  static UIApplicationDelegate implement({UIWindow? Function()? window, bool $keepIsolateAlive = true}) {
+    final builder = objc.ObjCProtocolBuilder(debugName: 'UIApplicationDelegate');
+    UIApplicationDelegate$Builder.window.implement(builder, window);
+    builder.addProtocol($protocol);
+    return UIApplicationDelegate.as(builder.build(keepIsolateAlive: $keepIsolateAlive));
+  }
+
+  /// Adds the implementation of the UIApplicationDelegate protocol to an existing
+  /// [objc.ObjCProtocolBuilder].
+  ///
+  /// Note: You cannot call this method after you have called `builder.build`.
+  static void addToBuilder(
+    objc.ObjCProtocolBuilder builder, {
+    UIWindow? Function()? window,
+    bool $keepIsolateAlive = true,
+  }) {
+    UIApplicationDelegate$Builder.window.implement(builder, window);
+    builder.addProtocol($protocol);
+  }
+
+  /// window
+  static final window = objc.ObjCProtocolMethod<UIWindow? Function()>(
+    _protocol_UIApplicationDelegate,
+    _sel_window,
+    ffi.Native.addressOf<
+          ffi.NativeFunction<
+            ffi.Pointer<objc.ObjCObjectImpl> Function(ffi.Pointer<objc.ObjCObjectImpl>, ffi.Pointer<ffi.Void>)
+          >
+        >(_1jbcdhe_protocolTrampoline_1mbt9g9)
+        .cast(),
+    objc.getProtocolMethodSignature(
+      _protocol_UIApplicationDelegate,
+      _sel_window,
+      isRequired: false,
+      isInstanceMethod: true,
+    ),
+    (UIWindow? Function() func) => ObjCBlock_UIWindow_ffiVoid.fromFunction((ffi.Pointer<ffi.Void> _) => func()),
+  );
 }
 
 /// UIApplicationDeprecated
@@ -6709,9 +6874,23 @@ extension type UIWindow._(objc.ObjCObject object$) implements objc.ObjCObject, U
   /// Returns whether [obj] is an instance of [UIWindow].
   static bool isA(objc.ObjCObject? obj) =>
       obj == null ? false : _objc_msgSend_19nvye5(obj.ref.pointer, _sel_isKindOfClass_, _class_UIWindow);
+
+  /// alloc
+  static UIWindow alloc() {
+    final $ret = _objc_msgSend_151sglz(_class_UIWindow, _sel_alloc);
+    return UIWindow.fromPointer($ret, retain: false, release: true);
+  }
 }
 
 extension UIWindow$Methods on UIWindow {
+  /// init
+  UIWindow init() {
+    final _$$ref = object$.ref;
+    objc.checkOsVersionInternal('UIWindow.init', iOS: (false, (2, 0, 0)), macOS: (false, (10, 0, 0)));
+    final $ret = _objc_msgSend_151sglz(_$$ref.retainAndReturnPointer(), _sel_init);
+    return UIWindow.fromPointer($ret, retain: false, release: true);
+  }
+
   /// isKeyWindow
   bool get isKeyWindow {
     final _$$ref = object$.ref;
@@ -7350,6 +7529,9 @@ final _protocol_ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistration
 @ffi.Native<ffi.Pointer<objc.ObjCProtocolImpl> Function()>(symbol: '_1jbcdhe_ASPublicKeyCredential')
 external ffi.Pointer<objc.ObjCProtocolImpl> _protocol_ASPublicKeyCredential_raw();
 final _protocol_ASPublicKeyCredential = objc.getProtocol("ASPublicKeyCredential", _protocol_ASPublicKeyCredential_raw);
+@ffi.Native<ffi.Pointer<objc.ObjCProtocolImpl> Function()>(symbol: '_1jbcdhe_UIApplicationDelegate')
+external ffi.Pointer<objc.ObjCProtocolImpl> _protocol_UIApplicationDelegate_raw();
+final _protocol_UIApplicationDelegate = objc.getProtocol("UIApplicationDelegate", _protocol_UIApplicationDelegate_raw);
 late final _sel_alloc = objc.registerName("alloc");
 late final _sel_allocWithZone_ = objc.registerName("allocWithZone:");
 late final _sel_allowedCredentials = objc.registerName("allowedCredentials");
@@ -7390,6 +7572,7 @@ late final _sel_delegate = objc.registerName("delegate");
 late final _sel_displayName = objc.registerName("displayName");
 late final _sel_encodeWithCoder_ = objc.registerName("encodeWithCoder:");
 late final _sel_excludedCredentials = objc.registerName("excludedCredentials");
+late final _sel_init = objc.registerName("init");
 late final _sel_initWithAuthorizationRequests_ = objc.registerName("initWithAuthorizationRequests:");
 late final _sel_initWithCoder_ = objc.registerName("initWithCoder:");
 late final _sel_initWithCredentialID_ = objc.registerName("initWithCredentialID:");
@@ -7436,6 +7619,7 @@ late final _sel_signature = objc.registerName("signature");
 late final _sel_supportsSecureCoding = objc.registerName("supportsSecureCoding");
 late final _sel_userID = objc.registerName("userID");
 late final _sel_userVerificationPreference = objc.registerName("userVerificationPreference");
+late final _sel_window = objc.registerName("window");
 late final _sel_windows = objc.registerName("windows");
 typedef instancetype = ffi.Pointer<objc.ObjCObjectImpl>;
 typedef Dartinstancetype = objc.ObjCObject;

@@ -275,6 +275,9 @@ __attribute__((visibility("default"))) __attribute__((used))
 id  _1jbcdhe_protocolTrampoline_18nsem0(id target, void * sel, struct _NSZone * arg1) {
   return ((_ProtocolTrampoline_6)((id (*)(id, SEL, SEL))objc_msgSend)(target, @selector(getDOBJCDartProtocolMethodForSelector:), sel))(sel, arg1);
 }
+
+__attribute__((visibility("default"))) __attribute__((used))
+Protocol* _1jbcdhe_UIApplicationDelegate(void) { return @protocol(UIApplicationDelegate); }
 #undef BLOCKING_BLOCK_IMPL
 
 #pragma clang diagnostic pop

@@ -131,7 +131,7 @@ class CredentialManagerIos extends CredentialManagerPlatform {
   Future<PublicKeyCredential> savePasskeyCredentials({required CredentialCreationOptions request}) async {
     try {
       _requirePasskeySupport();
-      final register = RegisterRequest.fromJson(jsonDecode(jsonEncode(request.toJson())) as Map<String, dynamic>);
+      final register = RegisterRequest.fromJson(request.toJson());
       if (register == null) {
         throw PlatformException(
           code: IosErrorCodes.invalidRegisterRequest,
@@ -252,7 +252,12 @@ class CredentialManagerIos extends CredentialManagerPlatform {
   }
 
   /// The window to present the passkey sheet over: the key window of a connected scene, otherwise
-  /// that scene's first window.
+  /// that scene's first window, otherwise the app delegate's `window` (as the Swift implementation
+  /// did, for add-to-app hosts and calls made before a scene is active).
+  ///
+  /// This answers a synchronous Objective-C callback that must return a window, so it never throws:
+  /// as a last resort it returns a new, unattached `UIWindow` (the system then presents over the
+  /// active scene, like `ASPresentationAnchor()` in Swift).
   static ios.UIWindow _presentationAnchor() {
     final app = ios.UIApplication.getSharedApplication();
     for (final scene in app.connectedScenes.asDart()) {
@@ -263,7 +268,13 @@ class CredentialManagerIos extends CredentialManagerPlatform {
       final windows = windowScene.windows.asDart();
       if (windows.isNotEmpty) return ios.UIWindow.as(windows.first);
     }
-    throw StateError('Unable to find a valid UIWindow for presentationAnchor');
+    try {
+      final window = app.delegate?.window;
+      if (window != null) return window;
+    } on objc.UnimplementedOptionalMethodException {
+      // The delegate has no `window` property (scene-based apps); fall through.
+    }
+    return ios.UIWindow.alloc().init();
   }
 
   static List<ios.ASAuthorizationPlatformPublicKeyCredentialDescriptor> _descriptors(List<String> ids) => [
