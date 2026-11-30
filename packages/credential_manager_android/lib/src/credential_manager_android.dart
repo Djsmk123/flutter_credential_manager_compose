@@ -134,6 +134,11 @@ class CredentialManagerAndroid extends CredentialManagerPlatform {
       response?.release();
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler.handlePlatformException(e, CredentialType.passwordCredentials);
+    } on JThrowable catch (e) {
+      throw PlatformExceptionHandler.handlePlatformException(
+        AndroidErrors.savePassword(CreateErrorKind.other, _javaMessage(e)),
+        CredentialType.passwordCredentials,
+      );
     }
   }
 
@@ -154,10 +159,13 @@ class CredentialManagerAndroid extends CredentialManagerPlatform {
       _prepared = null;
 
       android.GetCredentialResponse? response;
-      if (prepared != null && _sdkInt >= _sdkUpsideDownCake && prepared.matches(passkeyRequestJson, options)) {
-        response = await _getWithPreparedHandle(manager, prepared);
+      try {
+        if (prepared != null && _sdkInt >= _sdkUpsideDownCake && prepared.matches(passkeyRequestJson, options)) {
+          response = await _getWithPreparedHandle(manager, prepared);
+        }
+      } finally {
+        prepared?.handle.release();
       }
-      prepared?.handle.release();
 
       response ??= await awaitCredentialCallback<android.GetCredentialResponse, android.GetCredentialException>(
         (context, executor, callback) => using((arena) {
@@ -175,6 +183,11 @@ class CredentialManagerAndroid extends CredentialManagerPlatform {
         return Credentials();
       }
       throw PlatformExceptionHandler.handlePlatformException(e, CredentialType.passwordCredentials);
+    } on JThrowable catch (e) {
+      throw PlatformExceptionHandler.handlePlatformException(
+        AndroidErrors.getCredential(GetErrorKind.other, _javaMessage(e), addAccountLaunched: false),
+        CredentialType.passwordCredentials,
+      );
     }
   }
 
@@ -232,6 +245,11 @@ class CredentialManagerAndroid extends CredentialManagerPlatform {
       return false;
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler.handlePlatformException(e, CredentialType.passwordCredentials);
+    } on JThrowable catch (e) {
+      throw PlatformExceptionHandler.handlePlatformException(
+        AndroidErrors.prepareFailed(_javaMessage(e)),
+        CredentialType.passwordCredentials,
+      );
     }
   }
 
@@ -380,7 +398,7 @@ class CredentialManagerAndroid extends CredentialManagerPlatform {
     try {
       if (!_isGmsAvailable) throw AndroidErrors.playServicesUnavailable();
       final clientId = _googleClientId;
-      if (clientId == null) throw AndroidErrors.googleClientNotInitialized();
+      if (clientId == null || clientId.isEmpty) throw AndroidErrors.googleClientNotInitialized();
 
       final manager = _manager;
       final effectiveNonce = nonce ?? _generateSecureNonce();
@@ -401,6 +419,11 @@ class CredentialManagerAndroid extends CredentialManagerPlatform {
       return GoogleIdTokenCredential.fromJson(json);
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler.handlePlatformException(e, CredentialType.googleIdTokenCredentials);
+    } on JThrowable catch (e) {
+      throw PlatformExceptionHandler.handlePlatformException(
+        AndroidErrors.getCredential(GetErrorKind.other, _javaMessage(e), addAccountLaunched: false),
+        CredentialType.googleIdTokenCredentials,
+      );
     }
   }
 
@@ -453,7 +476,7 @@ class CredentialManagerAndroid extends CredentialManagerPlatform {
       final registrationJson = using((arena) {
         response?.releasedBy(arena);
         if (response == null || !response.isA(android.CreatePublicKeyCredentialResponse.type)) {
-          throw PlatformException(code: '603', message: 'Failed to fetch passkey', details: 'Unexpected response type');
+          throw AndroidErrors.passkeyCreationFailed('Unexpected response type');
         }
         final publicKey = response.as(android.CreatePublicKeyCredentialResponse.type)..releasedBy(arena);
         return dartString(publicKey.registrationResponseJson)!;
@@ -461,6 +484,11 @@ class CredentialManagerAndroid extends CredentialManagerPlatform {
       return PublicKeyCredential.fromJson(jsonDecode(registrationJson));
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler.handlePlatformException(e, CredentialType.publicKeyCredentials);
+    } on JThrowable catch (e) {
+      throw PlatformExceptionHandler.handlePlatformException(
+        AndroidErrors.passkeyCreationFailed(_javaMessage(e)),
+        CredentialType.publicKeyCredentials,
+      );
     }
   }
 
@@ -483,7 +511,18 @@ class CredentialManagerAndroid extends CredentialManagerPlatform {
       result?.release();
     } on PlatformException catch (e) {
       throw CredentialException(code: int.tryParse(e.code) ?? 701, message: 'Logout failed', details: e.details);
+    } on JThrowable catch (e) {
+      throw CredentialException(code: 701, message: 'Logout failed', details: _javaMessage(e));
     }
+  }
+
+  /// The message of a Java exception thrown synchronously by a binding call (for example a Jetpack
+  /// request constructor rejecting its input), releasing the exception. The Kotlin implementation
+  /// caught these with a generic `catch (e: Exception)` and reported the operation's fallback code.
+  static String _javaMessage(JThrowable e) {
+    final message = e.message;
+    e.release();
+    return message;
   }
 
   @override

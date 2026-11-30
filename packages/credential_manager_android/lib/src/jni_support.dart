@@ -10,21 +10,19 @@ import 'third_party/android_bindings.g.dart';
 /// (Credential Manager needs it to show its UI), otherwise the application context.
 ///
 /// `jni_flutter` only allows the Activity to be read on the platform thread and used synchronously,
-/// so [body] must not await before it has finished using the context. Dart runs on the Android
-/// platform thread by default on the Flutter versions this package supports.
+/// so [body] must not await before it has finished using the context. This relies on Flutter's
+/// merged platform/UI thread (the default on Android since Flutter 3.29); apps that opt out with
+/// `io.flutter.embedding.android.DisableMergedPlatformUIThread` are not supported.
 T withContext<T>(T Function(Context context, {required bool isActivity}) body) {
   final engineId = PlatformDispatcher.instance.engineId;
   final activity = engineId == null ? null : jni_flutter.androidActivity(engineId);
-  if (activity != null) {
-    final context = activity.as(Context.type, releaseOriginal: true);
-    try {
-      return body(context, isActivity: true);
-    } finally {
-      context.release();
-    }
+  // Both getters hand back a fresh global reference, so it is released once [body] is done.
+  final context = (activity ?? jni_flutter.androidApplicationContext).as(Context.type, releaseOriginal: true);
+  try {
+    return body(context, isActivity: activity != null);
+  } finally {
+    context.release();
   }
-  final app = jni_flutter.androidApplicationContext.as(Context.type);
-  return body(app, isActivity: false);
 }
 
 /// Bridges a Jetpack `CredentialManagerCallback` into a Dart [Future].

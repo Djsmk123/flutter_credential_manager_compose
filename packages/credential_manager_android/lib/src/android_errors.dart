@@ -114,6 +114,11 @@ abstract final class AndroidErrors {
           ),
       };
 
+  /// Passkey creation failed outside `createCredential` itself (for example the request JSON was
+  /// rejected while building the request, or the response had an unexpected type).
+  static PlatformException passkeyCreationFailed(String? details) =>
+      PlatformException(code: '603', message: 'Failed to fetch passkey', details: details);
+
   /// `clearCredentialState` failed.
   static PlatformException logoutFailed(String? message) =>
       PlatformException(code: '701', message: 'Logout failed', details: message);
@@ -134,20 +139,8 @@ abstract final class AndroidErrors {
         details: 'Enable at least one credential fetch option (passkey, Google, or password).',
       );
     }
-    if (google && (googleClientId == null || googleClientId.isEmpty)) {
-      return PlatformException(
-        code: '503',
-        message: 'Google client not initialized',
-        details: 'Ensure Google credentials are provided.',
-      );
-    }
-    if (google && !isGmsAvailable) {
-      return PlatformException(
-        code: '209',
-        message: 'Google Play Services not available',
-        details: 'Google Sign-In requires Google Play Services',
-      );
-    }
+    if (google && (googleClientId == null || googleClientId.isEmpty)) return googleClientNotInitialized();
+    if (google && !isGmsAvailable) return playServicesUnavailable();
     if (passKey && passkeyRequestJson == null) {
       return PlatformException(
         code: '208',

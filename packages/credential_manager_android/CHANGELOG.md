@@ -18,6 +18,14 @@
   reports `201` ("Login canceled") instead of `204`; Google ID token credentials without a profile picture
   now report `profilePictureUri: null` instead of the string `"null"`; code `204` details now carry the
   native error message instead of a Kotlin stack trace.
+- Java exceptions thrown while building a request (for example a passkey `requestJson` rejected by
+  `CreatePublicKeyCredentialRequest`, or an empty password) are still reported as `CredentialException` with
+  the operation's fallback code (`302` save password, `204` get/prepare/Google sign-in, `603` save passkey,
+  `701` logout), as the Kotlin `catch (e: Exception)` handlers did. `saveGoogleCredential` now also reports an
+  empty Google client id as `503`.
+- Requires Flutter's merged platform/UI thread (the Android default since Flutter 3.29): the current Activity
+  is read synchronously through `jni_flutter`, which is only allowed on the platform thread. Apps that set
+  `io.flutter.embedding.android.DisableMergedPlatformUIThread` are not supported.
 - Bindings are regenerated with `make gen-android` (`dart run tool/jnigen.dart`).
 
 ## 4.1.0

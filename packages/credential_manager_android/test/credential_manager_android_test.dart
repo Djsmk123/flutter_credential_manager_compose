@@ -99,6 +99,22 @@ void main() {
       });
     }
 
+    test('validateFetch rejects an empty Google client id with 503', () {
+      final error = AndroidErrors.validateFetch(
+        passKey: false,
+        google: true,
+        password: false,
+        passkeyRequestJson: null,
+        googleClientId: '',
+        isGmsAvailable: true,
+      );
+      expect(error?.code, '503');
+    });
+
+    test('passkey creation failures outside createCredential map to 603', () {
+      expect(AndroidErrors.passkeyCreationFailed('bad request').code, '603');
+    });
+
     test('savePassword maps cancellation to 301 and other failures to 302', () {
       expect(AndroidErrors.savePassword(CreateErrorKind.cancelled, null).code, '301');
       expect(AndroidErrors.savePassword(CreateErrorKind.other, null).code, '302');
