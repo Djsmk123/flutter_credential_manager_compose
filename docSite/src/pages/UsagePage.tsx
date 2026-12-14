@@ -1,15 +1,13 @@
+import Callout from '@/components/Callout';
+import PageHeader from '@/components/PageHeader';
 import CodeBlock from "@/components/CodeBlock";
 import ImageViewer from "@/components/ImageViewer";
 import { getAssetPath } from "@/lib/utils";
 
 const UsagePage = () => {
   return (
-    <div className="max-w-4xl mx-auto px-3 sm:px-4">
-      <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-4 sm:mb-6">Usage</h1>
-
-      <p className="mb-4 sm:mb-6 text-sm sm:text-base">
-        Let's see how to use Credential Manager in your app and how to integrate it with other services including Google Sign-In, Passkey and Password based authentication.
-      </p>
+    <div>
+      <PageHeader eyebrow="Guides" title="Usage" description="How to initialize the plugin and sign users in with passwords, passkeys and Google Sign-In." />
 
       <h2 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">Initialize Credential Manager</h2>
 
@@ -44,11 +42,11 @@ const UsagePage = () => {
 );`}
       />
 
-      <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg my-4">
-        <p className="text-blue-700 dark:text-blue-400">
+      <Callout variant="info">
+        <p>
           <strong>Note:</strong> The <code>preferImmediatelyAvailableCredentials</code> parameter is optional. When set to <code>true</code>, it tells the authorization controller to prefer credentials that are immediately available on the local device. If not provided, it defaults to <code>false</code>, and it will try to fetch the credentials from the platform's native APIs.
         </p>
-      </div>
+      </Callout>
 
       <p className="mt-4 mb-2">
         After calling <code>init</code>, the plugin now exposes <code>credentialManager.isGmsAvailable</code>. Use it to avoid launching Google flows on devices/emulators where Play Services is missing; otherwise you will receive the new <code>209</code> exception code. This check only reflects real availability on Android—on iOS and other platforms it will always return <code>true</code>.
@@ -69,7 +67,7 @@ if (!credentialManager.isGmsAvailable) {
       <h2 className="text-2xl font-semibold mt-8 mb-4">Password Based Credentials</h2>
 
       <p className="mb-4">
-        Mechanism of storing and retrieving password based credentials in Android uses native APIs of <a href="https://developer.android.com/jetpack/androidx/releases/credentials" className="text-blue-600 hover:underline">Credential Manager</a> and for iOS it uses autofill service which use keychain to store the credentials. On Web, <code>savePasswordCredentials</code>/<code>getPasswordCredentials</code> use the browser's <a href="https://developer.mozilla.org/en-US/docs/Web/API/Credential_Management_API" className="text-blue-600 hover:underline">Credential Management API</a> directly; the unified <code>getCredentials(fetchOptions: ...)</code> call does not fetch password credentials on Web (only passkeys and Google Sign-In).
+        Mechanism of storing and retrieving password based credentials in Android uses native APIs of <a href="https://developer.android.com/jetpack/androidx/releases/credentials" className="text-primary hover:underline">Credential Manager</a> and for iOS it uses autofill service which use keychain to store the credentials. On Web, <code>savePasswordCredentials</code> uses the browser's <a href="https://developer.mozilla.org/en-US/docs/Web/API/Credential_Management_API" className="text-primary hover:underline">Credential Management API</a>. The <code>CredentialManager</code> Dart API does not retrieve password credentials on Web: <code>getCredentials</code> returns only passkeys and Google Sign-In there.
       </p>
 
       <h3 className="text-xl font-semibold mt-6 mb-3">Android</h3>
@@ -162,7 +160,7 @@ if (!credentialManager.isGmsAvailable) {
 
       <div className="my-4">
         <p className="mb-2 font-medium">iOS Password Autofill:</p>
-        <div className="border border-gray-300 rounded-lg p-2 inline-block">
+        <div className="border border-border rounded-lg p-2 inline-block">
           <ImageViewer imageUrls={[getAssetPath("assets/save_password_ios.jpg")]} height="300" />
         </div>
       </div>
@@ -176,7 +174,7 @@ if (!credentialManager.isGmsAvailable) {
 
       <div className="my-4">
         <p className="mb-2 font-medium">iOS Password Autofill on Retrieval:</p>
-        <div className="border border-gray-300 rounded-lg p-2 inline-block">
+        <div className="border border-border rounded-lg p-2 inline-block">
           <ImageViewer imageUrls={[getAssetPath("assets/get_password_ios.jpg")]} height="300" />
         </div>
       </div>
@@ -191,7 +189,7 @@ if (!credentialManager.isGmsAvailable) {
       <ol className="list-decimal pl-6 mb-6 space-y-3">
         <li>
           <strong>Access Google Cloud Console</strong>
-          <p>Visit the <a href="https://console.cloud.google.com/" className="text-blue-600 hover:underline">Google Cloud Console</a></p>
+          <p>Visit the <a href="https://console.cloud.google.com/" className="text-primary hover:underline">Google Cloud Console</a></p>
         </li>
         <li>
           <strong>Create or Select a Project</strong>
@@ -245,7 +243,7 @@ if (!credentialManager.isGmsAvailable) {
 
       <div className="my-4">
         <p className="mb-2 font-medium">Google Cloud Console:</p>
-        <div className="border border-gray-300 rounded-lg p-2 inline-block">
+        <div className="border border-border rounded-lg p-2 inline-block">
           <ImageViewer imageUrls={[getAssetPath("assets/0AuthConsent.jpg")]} height="300" />
         </div>
       </div>
@@ -266,8 +264,8 @@ if (!credentialManager.isGmsAvailable) {
         </li>
       </ol>
 
-      <div className="bg-amber-50 dark:bg-amber-900/20 p-4 rounded-lg my-4">
-        <p className="text-amber-800 dark:text-amber-300">
+      <Callout variant="warning">
+        <p>
           <strong>Web only:</strong> add the plugin's script bundle to <code>web/index.html</code> before your
           Flutter app boots, and provide <code>googleClientId</code> when calling <code>init</code>. It powers
           passkeys, password credentials, and Google Sign-In (via Google Identity Services, which uses FedCM under
@@ -278,7 +276,7 @@ if (!credentialManager.isGmsAvailable) {
           code={`<!-- web/index.html, inside <body>, before flutter_bootstrap.js -->
 <script src="assets/packages/credential_manager_web/web/passkey_authenticator.js"></script>`}
         />
-      </div>
+      </Callout>
 
       <h3 className="text-xl font-semibold mt-6 mb-3">Sign-In with Google</h3>
       <p className="mb-2">
@@ -303,30 +301,30 @@ if (!credentialManager.isGmsAvailable) {
       />
 
       <p className="mt-4 mb-2">
-        <a href="https://pub.dev/documentation/credential_manager/latest/credential_manager/GoogleIdTokenCredential-class.html" className="text-blue-600 hover:underline">GoogleIdTokenCredential</a> object will have the following properties:
+        <a href="https://pub.dev/documentation/credential_manager/latest/credential_manager/GoogleIdTokenCredential-class.html" className="text-primary hover:underline">GoogleIdTokenCredential</a> object will have the following properties:
       </p>
       <CodeBlock
         language="dart"
         code={`print('Google ID Token: \${credential.email}');`}
       />
 
-      <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg my-4">
-        <p className="text-blue-700 dark:text-blue-400">
+      <Callout variant="info">
+        <p>
           <strong>Note:</strong> <code>useButtonFlow</code> is <code>true</code> for traditional Google sign in alert dialog flow and <code>false</code> for new Google one tap sign in flow with Credential Manager UI. On Web, this maps to a rendered Google Sign-In button click (<code>true</code>) versus a One Tap prompt (<code>false</code>).
         </p>
-      </div>
+      </Callout>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
         <div>
           <p className="font-medium mb-2">With using <code>useButtonFlow</code>:</p>
-          <div className="border border-gray-300 rounded-lg p-2">
+          <div className="border border-border rounded-lg p-2">
             <ImageViewer imageUrls={["https://developer.android.com/static/identity/sign-in/images/add-siwg-animated-2.gif"]} height="300" />
 
           </div>
         </div>
         <div>
           <p className="font-medium mb-2">Without using <code>useButtonFlow</code>:</p>
-          <div className="border border-gray-300 rounded-lg p-2">
+          <div className="border border-border rounded-lg p-2">
             <ImageViewer imageUrls={["https://i.ibb.co/KNkgtdV/IMG-20240128-164347.jpg"]} height="300" />
 
           </div>
@@ -407,7 +405,7 @@ Allow: /.well-known/`}
 
       <h3 className="text-xl font-semibold mt-6 mb-3">Create Passkey Credentials</h3>
       <p className="mb-2">
-        <a href="https://pub.dev/documentation/credential_manager/latest/credential_manager/CredentialCreationOptions-class.html" className="text-blue-600 hover:underline">CredentialCreationOptions</a> is a class that is used to create passkey credentials. It has many optional parameters to customize the passkey creation process depending on your requirement and platform support.
+        <a href="https://pub.dev/documentation/credential_manager/latest/credential_manager/CredentialCreationOptions-class.html" className="text-primary hover:underline">CredentialCreationOptions</a> is a class that is used to create passkey credentials. It has many optional parameters to customize the passkey creation process depending on your requirement and platform support.
       </p>
       <p className="mb-2">
         Here is an example of how to create passkey credentials with default options:
@@ -459,7 +457,7 @@ if (Platform.isAndroid) {
       />
 
       <p className="mt-4 mb-2">
-        <a href="https://pub.dev/documentation/credential_manager/latest/credential_manager/PublicKeyCredential-class.html" className="text-blue-600 hover:underline">PublicKeyCredential</a> object will have the following properties:
+        <a href="https://pub.dev/documentation/credential_manager/latest/credential_manager/PublicKeyCredential-class.html" className="text-primary hover:underline">PublicKeyCredential</a> object will have the following properties:
       </p>
       <CodeBlock
         language="dart"
@@ -468,7 +466,7 @@ print('Passkey Raw ID: \${credential.rawId}');`}
       />
 
       <div className="my-4">
-        <div className="border border-gray-300 rounded-lg p-2 inline-block">
+        <div className="border border-border rounded-lg p-2 inline-block">
           <ImageViewer imageUrls={["https://i.ibb.co/XCLvkB3/Whats-App-Image-2024-06-02-at-21-46-17.jpg"]} height="300" />
 
         </div>
@@ -479,11 +477,11 @@ print('Passkey Raw ID: \${credential.rawId}');`}
         Call <code>getCredentials</code> method of <strong>CredentialManager</strong> object with <code>fetchOptions</code> parameter set to <code>FetchOptionsAndroid(passKey: true)</code> for Android. For iOS it will automatically fetch the passkey credentials without <code>fetchOptions</code> parameter. It also requires payload data for getting passkey credentials using <code>CredentialLoginOptions</code> which is passed as the <code>passKeyOption</code> parameter.
       </p>
 
-      <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg my-4">
-        <p className="text-blue-700 dark:text-blue-400">
+      <Callout variant="info">
+        <p>
           <strong>Note:</strong> <code>CredentialLoginOptions</code> is an optional parameter for Android if you don't want to fetch passkey credentials. But if you want to fetch passkey credentials, then you have to provide <code>CredentialLoginOptions</code> as a parameter otherwise it will throw an error on both platforms.
         </p>
-      </div>
+      </Callout>
 
       <p className="mb-2">
         Here is an example of how to get passkey credentials:
@@ -500,14 +498,14 @@ print('Passkey Raw ID: \${credential.rawId}');`}
 );`}
       />
 
-      <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg my-4">
-        <p className="text-blue-700 dark:text-blue-400">
+      <Callout variant="info">
+        <p>
           <strong>Note:</strong> <code>rpId</code> is the relying party ID which is your domain name. <code>challenge</code> is a challenge string that the authenticator must complete and it should be base64url encoded string. <code>userVerification</code> is an optional parameter in <strong>iOS</strong> and <strong>Android</strong> (defaults to <code>required</code> if not provided). <code>conditionalUI</code> is only for <strong>iOS</strong> and defaults to <code>false</code> if not provided, which gives a hint passkey popup on keyboard.
         </p>
-      </div>
+      </Callout>
 
       <p className="mb-2">
-        Read more about <a href="https://pub.dev/documentation/credential_manager/latest/credential_manager/CredentialLoginOptions-class.html" className="text-blue-600 hover:underline">CredentialLoginOptions</a> for more details.
+        Read more about <a href="https://pub.dev/documentation/credential_manager/latest/credential_manager/CredentialLoginOptions-class.html" className="text-primary hover:underline">CredentialLoginOptions</a> for more details.
       </p>
 
       <p className="mt-4 mb-2">
@@ -534,6 +532,53 @@ print('Passkey Raw ID: \${credential.rawId}');`}
 }`}
       />
 
+      <h3 className="text-xl font-semibold mt-6 mb-3">Restrict Which Passkey Is Offered</h3>
+      <p className="mb-2">
+        By default the OS lists every passkey registered for your relying party. If your backend already knows which
+        passkey belongs to the account, pass it through <code>allowCredentials</code> so only that one is offered:
+      </p>
+      <CodeBlock
+        language="dart"
+        code={`final passKeyLoginOption = CredentialLoginOptions(
+  challenge: '<challenge>',
+  rpId: '<rpId>',
+  userVerification: 'required',
+  allowCredentials: [
+    AllowCredential(
+      id: '<base64url-credential-id>',
+      type: 'public-key',
+      transports: ['internal', 'hybrid'],
+    ),
+  ],
+);`}
+      />
+      <Callout variant="info">
+        <code>id</code> must be Base64URL-encoded, as defined by the WebAuthn spec. Entries without a string{' '}
+        <code>id</code> are ignored when options are parsed from JSON.
+      </Callout>
+
+      <h3 className="text-xl font-semibold mt-6 mb-3">Prepare Credentials (Android 14+)</h3>
+      <p className="mb-2">
+        <code>prepareCredentials</code> prefetches a matching credential request so the next{' '}
+        <code>getCredentials</code> call with the same options can resolve faster. If the prefetched data can no
+        longer be used, the plugin falls back to a normal request. On unsupported platforms it returns{' '}
+        <code>false</code> and nothing changes.
+      </p>
+      <CodeBlock
+        language="dart"
+        code={`// Call early, e.g. when the login screen opens
+final prepared = await credentialManager.prepareCredentials(
+  passKeyOption: passKeyLoginOption,
+  fetchOptions: FetchOptionsAndroid(passKey: true),
+);
+
+// Later, with matching options, e.g. on button tap
+final credential = await credentialManager.getCredentials(
+  passKeyOption: passKeyLoginOption,
+  fetchOptions: FetchOptionsAndroid(passKey: true),
+);`}
+      />
+
       <h2 className="text-2xl font-semibold mt-8 mb-4">Logout</h2>
       <p className="mb-2">
         It works only on Android and it will clear all the saved credentials from session:
@@ -543,7 +588,7 @@ print('Passkey Raw ID: \${credential.rawId}');`}
         code={`await credentialManager.logout();`}
       />
       <p className="mb-2">
-        More about <a href="https://pub.dev/documentation/credential_manager/latest/credential_manager/CredentialManager/logout.html" className="text-blue-600 hover:underline">logout</a> method.
+        More about <a href="https://pub.dev/documentation/credential_manager/latest/credential_manager/CredentialManager/logout.html" className="text-primary hover:underline">logout</a> method.
       </p>
 
       <h2 className="text-2xl font-semibold mt-8 mb-4">Error Handling</h2>
@@ -551,14 +596,14 @@ print('Passkey Raw ID: \${credential.rawId}');`}
         Handle common errors when working with the Credential Manager:
       </p>
 
-      <div className="bg-amber-50 dark:bg-amber-900/20 p-4 rounded-lg mb-4 border border-amber-200 dark:border-amber-800">
-        <p className="text-sm text-amber-800 dark:text-amber-200 font-medium mb-2">New Android-focused error codes:</p>
-        <ul className="list-disc pl-6 space-y-1 text-amber-900 dark:text-amber-100 text-sm">
+      <Callout variant="warning">
+        <p>New Android-focused error codes:</p>
+        <ul className="list-disc space-y-1 pl-5">
           <li><code>207</code>: No Google account is present on the device. The plugin automatically opens the “Add account” settings screen so users can add one.</li>
           <li><code>209</code>: Google Play Services is not available, so Google Sign-In and credential fetching are skipped.</li>
         </ul>
-        <p className="text-xs mt-2 text-amber-700 dark:text-amber-200">Watch for these codes in <code>CredentialException</code> when calling <code>saveGoogleCredential</code> or <code>getCredentials</code> with <code>googleCredential: true</code>.</p>
-      </div>
+        <p>Watch for these codes in <code>CredentialException</code> when calling <code>saveGoogleCredential</code> or <code>getCredentials</code> with <code>googleCredential: true</code>.</p>
+      </Callout>
 
       <CodeBlock
         language="dart"
@@ -589,12 +634,12 @@ print('Passkey Raw ID: \${credential.rawId}');`}
         <li><strong>Web</strong>: Support for passkeys (WebAuthn), password credentials (Credential Management API), and Google Sign-In (Google Identity Services + FedCM) on Chromium-based browsers</li>
       </ul>
 
-      <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg mb-8">
-        <h3 className="text-lg font-medium text-blue-800 dark:text-blue-300 mb-2">Note</h3>
-        <p className="text-blue-700 dark:text-blue-400">
+      <Callout variant="info" title="Note">
+        
+        <p>
           Feature availability varies by platform. Implement appropriate fallbacks for unsupported features.
         </p>
-      </div>
+      </Callout>
     </div>
   );
 };

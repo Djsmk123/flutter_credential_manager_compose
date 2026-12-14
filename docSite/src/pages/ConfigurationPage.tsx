@@ -1,3 +1,5 @@
+import Callout from '@/components/Callout';
+import PageHeader from '@/components/PageHeader';
 import CodeBlock from '@/components/CodeBlock';
 import ImageViewer from '@/components/ImageViewer';
 import { getAssetPath } from '@/lib/utils';
@@ -5,7 +7,7 @@ import { getAssetPath } from '@/lib/utils';
 const ConfigurationPage = () => {
   return (
     <div>
-      <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-4 sm:mb-6">Configuration</h1>
+      <PageHeader eyebrow="Getting Started" title="Configuration" description="Native setup for Android, iOS and Web." />
 
       <p className="my-4">
         It is recommended to use the latest version of Android Studio and Xcode to ensure compatibility with the latest Android and iOS SDKs.
@@ -14,6 +16,36 @@ const ConfigurationPage = () => {
       <p className="my-4">
         Android, iOS, and Web each have some configuration to ensure that the library works properly.
       </p>
+
+      <h2 className="mt-8 mb-4">Requirements</h2>
+      <div className="my-6 overflow-x-auto rounded-xl border border-border">
+        <table className="w-full border-collapse">
+          <thead>
+            <tr>
+              <th className="bg-muted/50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">Platform</th>
+              <th className="bg-muted/50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">Minimum</th>
+              <th className="bg-muted/50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td className="border-t border-border px-4 py-3 text-sm font-semibold">Android</td>
+              <td className="border-t border-border px-4 py-3 text-sm">API 23 (Android 6.0)</td>
+              <td className="border-t border-border px-4 py-3 text-sm text-muted-foreground">Built with Java 17 and <code>compileSdk</code> 36. <code>prepareCredentials</code> needs Android 14+.</td>
+            </tr>
+            <tr>
+              <td className="border-t border-border px-4 py-3 text-sm font-semibold">iOS</td>
+              <td className="border-t border-border px-4 py-3 text-sm">iOS 12.0</td>
+              <td className="border-t border-border px-4 py-3 text-sm text-muted-foreground">Passkeys require iOS 16+. CocoaPods and Swift Package Manager are both supported.</td>
+            </tr>
+            <tr>
+              <td className="border-t border-border px-4 py-3 text-sm font-semibold">Web</td>
+              <td className="border-t border-border px-4 py-3 text-sm">Browser with WebAuthn</td>
+              <td className="border-t border-border px-4 py-3 text-sm text-muted-foreground">HTTPS (or <code>localhost</code>). Google Sign-In uses FedCM on Chromium (Chrome/Edge 108+) and falls back to the standard Google Identity Services flow elsewhere.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2 className="mt-8 mb-4">Android Configuration</h2>
 
@@ -109,7 +141,7 @@ Allow: /.well-known/`}
       <h2 className="mt-8 mb-4">iOS Configuration</h2>
 
       <p className="mb-4">
-        For iOS, it uses <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank">Keychain</a> for storing passkeys and <a href="https://developer.apple.com/documentation/uikit/text_input/adding_password_autofill_support_to_your_app" target="_blank">Autofill</a> for managing credentials.
+        For iOS, it uses <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener noreferrer">Keychain</a> for storing passkeys and <a href="https://developer.apple.com/documentation/uikit/text_input/adding_password_autofill_support_to_your_app" target="_blank" rel="noopener noreferrer">Autofill</a> for managing credentials.
       </p>
 
       <p className="mb-4">
@@ -121,9 +153,9 @@ Allow: /.well-known/`}
       <p className="mb-4">
         Starting with version 3.0.0, <code>credential_manager_ios</code> ships a <code>Package.swift</code> alongside
         its existing podspec, so it works with both <strong>Swift Package Manager</strong> and <strong>CocoaPods</strong>.
-        Flutter uses Swift Package Manager by default starting with Flutter 3.24, and CocoaPods' trunk registry goes
-        read-only on December 2, 2026 — after that date new plugin versions can only be published via SPM, so
-        migrating ahead of time is recommended.
+        Flutter uses Swift Package Manager by default starting with Flutter 3.24, and CocoaPods' trunk registry went
+        read-only on December 2, 2026 — new plugin versions can now only be published via SPM, so migrating is
+        recommended.
       </p>
 
       <h4 className="mt-4 mb-2 font-semibold">Enabling SPM</h4>
@@ -166,7 +198,7 @@ pod deintegrate`}
 
       <p className="mb-4">
         See Flutter's official{' '}
-        <a href="https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers" target="_blank">
+        <a href="https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers" target="_blank" rel="noopener noreferrer">
           Swift Package Manager for app developers
         </a>{' '}
         guide for more details.
@@ -202,7 +234,7 @@ pod deintegrate`}
         <li className="mb-2">
           Validate your file:
           <CodeBlock code={`curl -X GET https://yourdomain.com/.well-known/apple-app-site-association`} language="bash" />
-          Or use the <a href="https://branch.io/resources/aasa-validator/" target="_blank">Branch AASA Validator</a>.
+          Or use the <a href="https://branch.io/resources/aasa-validator/" target="_blank" rel="noopener noreferrer">Branch AASA Validator</a>.
         </li>
       </ol>
 
@@ -277,13 +309,13 @@ pod deintegrate`}
 );`}
       />
 
-      <div className="mt-4 p-4 border-l-4 border-amber-500 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-700 rounded-r-md">
-        <p className="text-amber-800 dark:text-amber-300">
+      <Callout variant="warning">
+        <p>
           <strong>Note:</strong> GIS requires the exact origin (scheme + host + port) to match one of the
           "Authorized JavaScript origins" entries, or sign-in fails with a <code>400</code> error. There's no
           trailing-slash tolerance — double check for typos if you hit this.
         </p>
-      </div>
+      </Callout>
 
       <h3 className="mt-6 mb-2">Passkeys &amp; Password Credentials (WebAuthn)</h3>
 

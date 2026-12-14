@@ -29,7 +29,7 @@ const Header = ({ toggleSidebar, isSidebarOpen }: HeaderProps) => {
           </Button>
 
           <Link to="/" className="mr-4 flex items-center gap-2 shrink-0">
-            <ShieldCheck className="h-5 w-5 text-primary" />
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[hsl(var(--brand-glow-1))] to-[hsl(var(--brand-glow-2))] text-white shadow-glow"><ShieldCheck className="h-4 w-4" /></span>
             <span className="hidden font-bold sm:inline-block">
               Credential Manager
             </span>

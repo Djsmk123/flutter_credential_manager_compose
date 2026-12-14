@@ -1,31 +1,23 @@
 import CodeBlock from '@/components/CodeBlock';
-import { AlertTriangle,Info } from 'lucide-react';
+import PageHeader from '@/components/PageHeader';
+import Callout from '@/components/Callout';
 
 const MigrationPage = () => {
   return (
     <div>
-      <h1>Migration Guide V1 to V2</h1>
+      <PageHeader eyebrow="Guides" title="Migration Guide: V1 to V2" />
       
       <div className="space-y-6 mt-6">
-        <div className="bg-yellow-50 dark:bg-yellow-900/50 border-l-4 border-yellow-400 p-4 mb-8">
-          <div>
-            <div>
-              <AlertTriangle className="h-5 w-5 text-yellow-400" />
-            </div>
-            <div>
-              <p className="text-sm text-yellow-700 dark:text-yellow-200">
-                This guide helps you migrate your code from V1 to V2 of the Credential Manager library.
-              </p>
-            </div>
-          </div>
-        </div>
+        <Callout variant="warning" title="Upgrading from V1">
+          This guide helps you migrate your code from V1 to V2 of the Credential Manager library.
+        </Callout>
 
         <div className="grid grid-cols-1 gap-8">
           <div>
             <h2 className="text-xl font-bold mb-4">Password Credentials</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <h3 className="font-medium text-sm mb-2 text-red-600">V1 Code</h3>
+                <h3 className="font-medium text-sm mb-2 text-red-600 dark:text-red-400">V1 Code</h3>
                 <CodeBlock 
                   language="dart"
                   code={`// Save password credentials
@@ -44,7 +36,7 @@ print('Password: \${credential.password}');`}
               </div>
               
               <div>
-                <h3 className="font-medium text-sm mb-2 text-green-600">V2 Code</h3>
+                <h3 className="font-medium text-sm mb-2 text-emerald-600 dark:text-emerald-400">V2 Code</h3>
                 <CodeBlock
                   language="dart" 
                   code={`// Save password credentials (unchanged)
@@ -76,7 +68,7 @@ if (credential.passwordCredential != null) {
             <h2 className="text-xl font-bold mb-4">Passkey Credentials</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <h3 className="font-medium text-sm mb-2 text-red-600">V1 Code</h3>
+                <h3 className="font-medium text-sm mb-2 text-red-600 dark:text-red-400">V1 Code</h3>
                 <CodeBlock
                   language="dart"
                   code={`// Save passkey credentials
@@ -90,7 +82,7 @@ final credential = await credentialManager.savePasskeyCredentials(
               </div>
               
               <div>
-                <h3 className="font-medium text-sm mb-2 text-green-600">V2 Code</h3>
+                <h3 className="font-medium text-sm mb-2 text-emerald-600 dark:text-emerald-400">V2 Code</h3>
                 <CodeBlock
                   language="dart"
                   code={`// Save passkey credentials (unchanged)
@@ -123,7 +115,7 @@ if (credentials.publicKeyCredential != null) {
             <h2 className="text-xl font-bold mb-4">Google Sign-In Credentials</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <h3 className="font-medium text-sm mb-2 text-red-600">V1 Code</h3>
+                <h3 className="font-medium text-sm mb-2 text-red-600 dark:text-red-400">V1 Code</h3>
                 <CodeBlock
                   language="dart"
                   code={`// Save Google credentials
@@ -135,7 +127,7 @@ final credential = await credentialManager.saveGoogleCredential();
               </div>
               
               <div>
-                <h3 className="font-medium text-sm mb-2 text-green-600">V2 Code</h3>
+                <h3 className="font-medium text-sm mb-2 text-emerald-600 dark:text-emerald-400">V2 Code</h3>
                 <CodeBlock
                   language="dart"
                   code={`// Save Google credentials (parameters added)
@@ -160,18 +152,10 @@ if (credentials.googleIdTokenCredential != null) {
           </div>
         </div>
 
-        <div className="bg-blue-50 dark:bg-blue-900/50 border-l-4 border-blue-400 p-4 mt-8">
-          <div>
-            <div>
-              <Info className="h-5 w-5 text-blue-400" />
-            </div>
-            <div>
-              <p className="text-sm text-blue-700 dark:text-blue-200">
-                If you encounter any issues during the migration process, please open an issue on the <a href="https://github.com/Djsmk123/flutter_credential_manager_compose/issues" target="_blank" rel="noopener noreferrer" className="font-medium underline">GitHub repository</a>.
-              </p>
-            </div>
-          </div>
-        </div>
+        <Callout title="Need help?">
+          If you encounter any issues during the migration process, please open an issue on the{' '}
+          <a href="https://github.com/Djsmk123/flutter_credential_manager_compose/issues" target="_blank" rel="noopener noreferrer">GitHub repository</a>.
+        </Callout>
       </div>
     </div>
   );
