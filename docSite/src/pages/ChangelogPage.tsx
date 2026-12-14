@@ -1,3 +1,5 @@
+import PageHeader from '@/components/PageHeader';
+
 
 /**
  * Changelog entries are sourced directly from packages/credential_manager/CHANGELOG.md.
@@ -5,6 +7,14 @@
  */
 
 const changelog = [
+  {
+    version: "5.1.0",
+    items: [
+      <>Bumped <code>credential_manager_android</code> to <code>^4.1.0</code>, fixing <code>compileDebugKotlin</code> failures for consuming apps that disable built-in Kotlin and run Gradle on JDK 21 or newer (Kotlin now explicitly targets JVM 17).</>,
+      <>Documented the remainder of this package's public API (<code>CredentialManagerPlatformManager</code>, <code>EncryptData</code>, and a library-level doc comment), bringing public API documentation coverage to 100%.</>,
+      "No breaking changes to this package's own public Dart API.",
+    ],
+  },
   {
     version: "5.0.0",
     items: [
@@ -287,16 +297,30 @@ const changelog = [
 const ChangelogPage = () => {
   return (
     <div>
-      <h1>Changelog</h1>
-      <div className="space-y-8">
+      <PageHeader
+        eyebrow="Community"
+        title="Changelog"
+        description="Release history for the credential_manager package. Platform packages keep their own changelogs on pub.dev."
+      />
+      <ol className="relative ml-2 list-none space-y-10 border-l border-border pl-8">
         {changelog.map((entry, idx) => (
-          <div key={entry.version} className="border-l-4 border-blue-500 pl-4 mb-8">
-            <h2 className="text-xl font-bold mb-2">{entry.version}</h2>
+          <li key={entry.version} className="relative">
+            <span
+              className={`absolute -left-[2.45rem] top-1.5 h-3 w-3 rounded-full border-2 border-background ${
+                idx === 0 ? 'bg-primary ring-4 ring-primary/20' : 'bg-muted-foreground/40'
+              }`}
+            />
+            <div className="flex items-center gap-3">
+              <h2 className="!mb-0 !mt-0 !border-0 !pb-0 !text-2xl">{entry.version}</h2>
+              {idx === 0 && (
+                <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">Latest</span>
+              )}
+            </div>
             {entry.sections ? (
-              entry.sections.map((section, sidx) => (
-                <div key={section.title} className="mb-4">
-                  <h3 className="font-semibold">{section.title}</h3>
-                  <ul className="list-disc pl-5 space-y-1">
+              entry.sections.map((section) => (
+                <div key={section.title} className="mt-4">
+                  <h3 className="!mb-2 !mt-0 !text-base font-semibold">{section.title}</h3>
+                  <ul className="list-disc space-y-1.5 pl-5 text-sm leading-6 text-muted-foreground">
                     {section.items.map((item, iidx) => (
                       <li key={iidx}>{item}</li>
                     ))}
@@ -304,15 +328,15 @@ const ChangelogPage = () => {
                 </div>
               ))
             ) : (
-              <ul className="list-disc pl-5 space-y-1">
+              <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-6 text-muted-foreground">
                 {entry.items.map((item, iidx) => (
                   <li key={iidx}>{item}</li>
                 ))}
               </ul>
             )}
-          </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   );
 };

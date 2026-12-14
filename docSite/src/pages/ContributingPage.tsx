@@ -1,10 +1,11 @@
+import PageHeader from '@/components/PageHeader';
 import CodeBlock from "@/components/CodeBlock";
 import React from 'react';
 
 const ContributingPage = () => {
   return (
     <div>
-      <h1>Contributing</h1>
+      <PageHeader eyebrow="Community" title="Contributing" />
       
       <p className="my-4">
         Thank you for considering contributing to Flutter Credential Manager! This document outlines how to contribute to the project and what we expect from contributors.
@@ -66,7 +67,7 @@ cd flutter_credential_manager_compose`}
         <li className="mb-2">
           <p><strong>Test Your Changes</strong></p>
           <p>Make sure your changes don't break existing functionality:</p>
-          <pre className="bg-gray-100 p-4 rounded-md overflow-x-auto my-4">
+          <pre className="overflow-x-auto">
             <CodeBlock
               language="sh"
               code={`flutter test`}
@@ -76,7 +77,7 @@ cd flutter_credential_manager_compose`}
         
         <li className="mb-2">
           <p><strong>Commit Your Changes</strong></p>
-          <pre className="bg-gray-100 p-4 rounded-md overflow-x-auto my-4">
+          <pre className="overflow-x-auto">
             <CodeBlock
               language="sh"
               code={`git commit -am "Add feature: your feature description"`}
@@ -87,7 +88,7 @@ cd flutter_credential_manager_compose`}
         
         <li className="mb-2">
           <p><strong>Push to GitHub</strong></p>
-          <pre className="bg-gray-100 p-4 rounded-md overflow-x-auto my-4">
+          <pre className="overflow-x-auto">
             <CodeBlock
               language="sh"
               code={`git push origin feature/your-feature-name`}

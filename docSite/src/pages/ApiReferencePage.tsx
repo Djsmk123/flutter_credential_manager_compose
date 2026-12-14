@@ -1,131 +1,172 @@
-import React from 'react';
+import Callout from '@/components/Callout';
+import PageHeader from '@/components/PageHeader';
+import { packageVersions } from '@/lib/package-info';
+
+const methods: { name: string; platforms: string; description: string }[] = [
+  { name: 'init()', platforms: 'All', description: 'Initializes the plugin. Takes preferImmediatelyAvailableCredentials and an optional googleClientId (required for Google Sign-In).' },
+  { name: 'savePasswordCredentials()', platforms: 'Android, Web', description: 'Saves a username/password pair to the platform credential store. Throws CredentialException 103 on iOS, where passwords are handled by AutoFill.' },
+  { name: 'savePasskeyCredentials()', platforms: 'All', description: 'Creates a passkey from CredentialCreationOptions and returns a PublicKeyCredential.' },
+  { name: 'getCredentials()', platforms: 'All', description: 'Retrieves passkey, password and Google credentials according to passKeyOption and fetchOptions.' },
+  { name: 'prepareCredentials()', platforms: 'Android 14+', description: 'Prefetches a matching credential request so the next getCredentials() call resolves faster. Returns false where unsupported.' },
+  { name: 'saveGoogleCredential()', platforms: 'Android, Web', description: 'Runs Google Sign-In and returns a GoogleIdTokenCredential. Accepts useButtonFlow and an optional nonce for replay protection.' },
+  { name: 'logout()', platforms: 'Android', description: 'Clears the credential state held by the session.' },
+];
+
+const models: { name: string; description: React.ReactNode }[] = [
+  { name: 'PasswordCredential', description: 'Username and password pair.' },
+  { name: 'PublicKeyCredential', description: 'Passkey registration or assertion response returned by the platform.' },
+  { name: 'GoogleIdTokenCredential', description: 'Google ID token plus profile information (id, display name, email, picture).' },
+  { name: 'CredentialCreationOptions', description: 'Options for creating a passkey (relying party, user, challenge, authenticator selection).' },
+  {
+    name: 'CredentialLoginOptions',
+    description: (
+      <>
+        Options for passkey authentication. Accepts an optional <code>allowCredentials</code> list of{' '}
+        <code>AllowCredential</code> descriptors (<code>id</code>, <code>type</code>, <code>transports</code>) to
+        restrict which passkey the OS offers, instead of every passkey registered for the relying party.
+      </>
+    ),
+  },
+  { name: 'FetchOptionsAndroid', description: 'Selects which credential types to request on Android (passkey, password, Google).' },
+  { name: 'CredentialException', description: 'Thrown on failure; carries a numeric code, a message and optional details.' },
+];
+
+const errorCodes: [string, string][] = [
+  ['101–103', 'Initialization failure, plugin exception, not implemented'],
+  ['201–209', 'Login cancelled, no credentials, mismatch, failed, blocked, fetch options disabled, no Google account, missing requestJson, Play Services unavailable'],
+  ['301–302', 'Save cancelled, create credentials failed'],
+  ['401–402', 'Encryption or decryption failed'],
+  ['501–505', 'Invalid Google token, invalid request, Google client not initialized, operation failed, decode error'],
+  ['601–603', 'Passkey cancelled, creation failed, fetch failed'],
+];
+
+const th = 'bg-muted/50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground';
+const td = '[overflow-wrap:anywhere] border-t border-border px-4 py-3 align-top text-sm';
 
 const ApiReferencePage = () => {
   return (
-    <div className="max-w-4xl mx-auto px-4">
-      <h1 className="text-4xl font-bold mb-6">API Reference</h1>
-      
-      <p className="my-4">
-        For Android and iOS please refer to <a href="https://pub.dev/documentation/credential_manager/latest/credential_manager/credential_manager-library.html" target="_blank" rel="noopener noreferrer">credential_manager</a> library.
-      </p>
-      
-      <h2 className="text-2xl font-semibold mt-8 mb-4">Android</h2>
-      
-      <p className="mb-6">
-        <strong>Credential Manager</strong> is a Jetpack API that supports multiple sign-in methods, such as username and password, passkeys, and federated sign-in solutions (such as Sign-in with Google) in a single API, thus simplifying the integration for developers.
-      </p>
-      
-      <p className="mb-6">
-        Furthermore, for users, Credential Manager unifies the sign-in interface across authentication methods, making it clearer and easier for users to sign into apps, regardless of the method they choose.
-      </p>
-      
-      <p className="mb-6">
-        More about <a href="https://developer.android.com/identity/sign-in/credential-manager" target="_blank" rel="noopener noreferrer">Credential Manager</a>
-      </p>
-      
-      <h2 className="text-2xl font-semibold mt-8 mb-4">iOS</h2>
-      
-      <p className="mb-6">
-        Keychain is a secure storage system for sensitive information, such as passwords, certificates, and encryption keys. It provides a centralized place to store and manage this information, ensuring that it is protected from unauthorized access.
-      </p>
-      
-      <p className="mb-6">
-        More about <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener noreferrer">Keychain</a>
-      </p>
-      
-      <p className="mb-6">
-        <strong>ASAuthorizationController</strong> and <strong>ASAuthorizationProvider</strong> are classes provided by Apple for handling authentication requests and responses and passkeys are supported in iOS 16 and above.
-      </p>
-      
-      <p className="mb-6">
-        More about <a href="https://developer.apple.com/documentation/authenticationservices/asauthorizationcontroller" target="_blank" rel="noopener noreferrer">ASAuthorizationController</a>
-      </p>
-      
-      <p className="mb-6">
-        More about <a href="https://developer.apple.com/documentation/authenticationservices/asauthorizationprovider" target="_blank" rel="noopener noreferrer">ASAuthorizationProvider</a>
-      </p>
+    <div>
+      <PageHeader
+        eyebrow="Reference"
+        title="API Reference"
+        description={
+          <>
+            Public surface of the <code>credential_manager</code> package. For generated, per-member documentation see{' '}
+            <a
+              href="https://pub.dev/documentation/credential_manager/latest/credential_manager/credential_manager-library.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary underline"
+            >
+              pub.dev
+            </a>
+            .
+          </>
+        }
+      />
 
-      <h2 className="text-2xl font-semibold mt-8 mb-4">Key Classes and Methods</h2>
-      
-      <h3 className="text-xl font-semibold mt-6 mb-2">CredentialManager</h3>
-      
-      <p className="mb-4">The main class for interacting with platform credentials.</p>
-      
-      <table className="min-w-full border border-gray-300 mt-4 mb-8">
-        <thead>
-          <tr>
-            <th className="border border-gray-300 px-4 py-2 text-left bg-gray-50 dark:bg-gray-800 text-sm">Method</th>
-            <th className="border border-gray-300 px-4 py-2 text-left bg-gray-50 dark:bg-gray-800 text-sm">Description</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td className="border border-gray-300 px-4 py-2 font-mono text-sm">init()</td>
-            <td className="border border-gray-300 px-4 py-2">Initializes the credential manager with optional parameters.</td>
-          </tr>
-          <tr>
-            <td className="border border-gray-300 px-4 py-2 font-mono text-sm">savePasswordCredentials()</td>
-            <td className="border border-gray-300 px-4 py-2">Saves password-based credentials.</td>
-          </tr>
-          <tr>
-            <td className="border border-gray-300 px-4 py-2 font-mono text-sm">saveGoogleCredential()</td>
-            <td className="border border-gray-300 px-4 py-2">Saves Google sign-in credentials (Android only).</td>
-          </tr>
-          <tr>
-            <td className="border border-gray-300 px-4 py-2 font-mono text-sm">savePasskeyCredentials()</td>
-            <td className="border border-gray-300 px-4 py-2">Creates and saves passkey credentials.</td>
-          </tr>
-          <tr>
-            <td className="border border-gray-300 px-4 py-2 font-mono text-sm">getCredentials()</td>
-            <td className="border border-gray-300 px-4 py-2">Retrieves stored credentials based on provided options.</td>
-          </tr>
-          <tr>
-            <td className="border border-gray-300 px-4 py-2 font-mono text-sm">prepareCredentials()</td>
-            <td className="border border-gray-300 px-4 py-2">Prefetches a matching credential request ahead of time on Android 14+, so a following <code>getCredentials()</code> call can resolve instantly; returns <code>false</code> on unsupported platforms.</td>
-          </tr>
-          <tr>
-            <td className="border border-gray-300 px-4 py-2 font-mono text-sm">logout()</td>
-            <td className="border border-gray-300 px-4 py-2">Clears saved credentials from session (Android only).</td>
-          </tr>
-        </tbody>
-      </table>
-      
-      <h3 className="text-xl font-semibold mt-6 mb-2">PasswordCredential</h3>
-      
-      <p className="mb-4">Class representing username and password credentials.</p>
-      
-      <h3 className="text-xl font-semibold mt-6 mb-2">PublicKeyCredential</h3>
-      
-      <p className="mb-4">Class representing passkey credentials.</p>
-      
-      <h3 className="text-xl font-semibold mt-6 mb-2">GoogleIdTokenCredential</h3>
-      
-      <p className="mb-4">Class representing Google sign-in credentials.</p>
-      
-      <h3 className="text-xl font-semibold mt-6 mb-2">CredentialCreationOptions</h3>
-      
-      <p className="mb-4">Class for configuring passkey creation options.</p>
-      
-      <h3 className="text-xl font-semibold mt-6 mb-2">CredentialLoginOptions</h3>
+      <h2 className="!mt-0">CredentialManager</h2>
+      <p>The main entry point. Construct it once and call <code>init()</code> before anything else.</p>
+      <div className="my-6 overflow-x-auto rounded-xl border border-border">
+        <table className="w-full table-fixed border-collapse sm:table-auto">
+          <thead>
+            <tr>
+              <th className={th}>Method</th>
+              <th className={th}>Platforms</th>
+              <th className={th}>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            {methods.map((m) => (
+              <tr key={m.name}>
+                <td className={`${td} break-words font-mono text-[13px] font-semibold sm:whitespace-nowrap`}>{m.name}</td>
+                <td className={`${td} text-muted-foreground`}>{m.platforms}</td>
+                <td className={td}>{m.description}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
-      <p className="mb-4">
-        Class for configuring passkey authentication options. Accepts an optional <code>allowCredentials</code> list
-        of <code>AllowCredential</code> descriptors (<code>id</code>, <code>type</code>, <code>transports</code>) to
-        restrict which passkey the OS offers for the assertion, instead of showing every passkey registered for the
-        relying party.
-      </p>
-      
-      <h3 className="text-xl font-semibold mt-6 mb-2">FetchOptionsAndroid</h3>
-      
-      <p className="mb-4">Class for configuring which types of credentials to retrieve on Android.</p>
-      
-      <h3 className="text-xl font-semibold mt-6 mb-2">CredentialException</h3>
-      
-      <p className="mb-4">Exception class for credential-related errors.</p>
-      
-      <p className="mt-8 mb-4">
-        For full API documentation, visit the <a href="https://pub.dev/documentation/credential_manager/latest/" target="_blank" rel="noopener noreferrer">official pub.dev documentation</a>.
-      </p>
+      <h2>Models and options</h2>
+      <div className="my-6 grid gap-3 md:grid-cols-2">
+        {models.map((m) => (
+          <div key={m.name} id={m.name.toLowerCase()} className="rounded-xl border border-border bg-card p-4">
+            <h3 className="!mb-1 !mt-0 font-mono !text-base">{m.name}</h3>
+            <p className="!mt-0 text-sm text-muted-foreground">{m.description}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2>CredentialException codes</h2>
+      <div className="my-6 overflow-x-auto rounded-xl border border-border">
+        <table className="w-full table-fixed border-collapse sm:table-auto">
+          <thead>
+            <tr>
+              <th className={th}>Codes</th>
+              <th className={th}>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            {errorCodes.map(([code, text]) => (
+              <tr key={code}>
+                <td className={`${td} whitespace-nowrap font-mono font-semibold`}>{code}</td>
+                <td className={td}>{text}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Packages</h2>
+      <p>The plugin is federated; you only depend on the umbrella package.</p>
+      <div className="my-6 overflow-x-auto rounded-xl border border-border">
+        <table className="w-full table-fixed border-collapse sm:table-auto">
+          <thead>
+            <tr>
+              <th className={th}>Package</th>
+              <th className={th}>Version</th>
+              <th className={th}>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            {packageVersions.map((p) => (
+              <tr key={p.name}>
+                <td className={`${td} font-mono`}>
+                  <a href={`https://pub.dev/packages/${p.name}`} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                    {p.name}
+                  </a>
+                </td>
+                <td className={`${td} font-mono`}>{p.version}</td>
+                <td className={`${td} text-muted-foreground`}>{p.role}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Platform background</h2>
+      <ul className="list-disc space-y-2 pl-6">
+        <li>
+          <strong>Android</strong> — <a href="https://developer.android.com/identity/sign-in/credential-manager" target="_blank" rel="noopener noreferrer" className="text-primary underline">Jetpack Credential Manager</a>{' '}
+          unifies passwords, passkeys and Sign in with Google in one API.
+        </li>
+        <li>
+          <strong>iOS</strong> — <a href="https://developer.apple.com/documentation/security/keychain_services" target="_blank" rel="noopener noreferrer" className="text-primary underline">Keychain</a>,
+          Password AutoFill and{' '}
+          <a href="https://developer.apple.com/documentation/authenticationservices/asauthorizationcontroller" target="_blank" rel="noopener noreferrer" className="text-primary underline">ASAuthorizationController</a>{' '}
+          for passkeys (iOS 16+).
+        </li>
+        <li>
+          <strong>Web</strong> — WebAuthn, the Credential Management API and Google Identity Services / FedCM on
+          Chromium-based browsers.
+        </li>
+      </ul>
+
+      <Callout variant="tip" title="Verify against source">
+        Signatures above are taken from the package source on <code>main</code>. If pub.dev and this page ever
+        disagree, the pub.dev API docs for your installed version win.
+      </Callout>
     </div>
   );
 };
