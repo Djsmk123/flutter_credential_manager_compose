@@ -10,7 +10,7 @@ const features = [
     title: 'Secure Storage',
     description:
       'Built on each platform\'s native credential store: Jetpack Credential Manager on Android, Keychain and AutoFill on iOS, and the Credential Management API on the web.',
-    accent: 'text-blue-500 bg-blue-500/10',
+    accent: 'text-primary bg-blue-500/10',
   },
   {
     icon: Fingerprint,

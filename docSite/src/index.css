@@ -334,3 +334,7 @@ pre[class*="language-"] {
 .card-hover {
   @apply transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-glow;
 }
+/* Long inline identifiers (e.g. preferImmediatelyAvailableCredentials) must wrap on narrow screens */
+:not(pre) > code {
+  overflow-wrap: anywhere;
+}

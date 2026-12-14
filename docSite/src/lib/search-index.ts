@@ -43,6 +43,8 @@ const sectionsByPath: Record<string, SearchSection[]> = {
     { text: 'Passkey Setup for Android' },
     { text: 'Create Passkey Credentials' },
     { text: 'Get Passkey Credentials' },
+    { text: 'Restrict Which Passkey Is Offered' },
+    { text: 'Prepare Credentials (Android 14+)' },
     { text: 'Logout' },
     { text: 'Error Handling' },
     { text: 'Platform Support' },

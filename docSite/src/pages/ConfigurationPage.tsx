@@ -1,3 +1,5 @@
+import Callout from '@/components/Callout';
+import PageHeader from '@/components/PageHeader';
 import CodeBlock from '@/components/CodeBlock';
 import ImageViewer from '@/components/ImageViewer';
 import { getAssetPath } from '@/lib/utils';
@@ -5,7 +7,7 @@ import { getAssetPath } from '@/lib/utils';
 const ConfigurationPage = () => {
   return (
     <div>
-      <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-4 sm:mb-6">Configuration</h1>
+      <PageHeader eyebrow="Getting Started" title="Configuration" description="Native setup for Android, iOS and Web." />
 
       <p className="my-4">
         It is recommended to use the latest version of Android Studio and Xcode to ensure compatibility with the latest Android and iOS SDKs.
@@ -277,13 +279,13 @@ pod deintegrate`}
 );`}
       />
 
-      <div className="mt-4 p-4 border-l-4 border-amber-500 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-700 rounded-r-md">
-        <p className="text-amber-800 dark:text-amber-300">
+      <Callout variant="warning">
+        <p>
           <strong>Note:</strong> GIS requires the exact origin (scheme + host + port) to match one of the
           "Authorized JavaScript origins" entries, or sign-in fails with a <code>400</code> error. There's no
           trailing-slash tolerance — double check for typos if you hit this.
         </p>
-      </div>
+      </Callout>
 
       <h3 className="mt-6 mb-2">Passkeys &amp; Password Credentials (WebAuthn)</h3>
 

@@ -1,3 +1,5 @@
+import Callout from '@/components/Callout';
+import PageHeader from '@/components/PageHeader';
 
 import React from 'react';
 import CodeBlock from '@/components/CodeBlock';
@@ -5,7 +7,7 @@ import CodeBlock from '@/components/CodeBlock';
 const ExamplesPage = () => {
   return (
     <div className="animate-fade-in">
-      <h1 className="text-3xl font-bold mb-6">Example</h1>
+      <PageHeader eyebrow="Guides" title="Examples" description="Run the example app to try every flow end to end." />
 
       <ol className="list-decimal pl-6 mb-6 space-y-6">
         <li className="mb-4">
@@ -17,7 +19,7 @@ const ExamplesPage = () => {
         </li>
 
         <li className="mb-4">
-          <p>Open <code className="px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-pink-600 dark:text-pink-400">example/</code> folder in your favorite IDE(Android Studio, VSCode, IntelliJ etc.), Mine is TurboC++ 😂,just kidding.</p>
+          <p>Open <code className="">example/</code> folder in your favorite IDE(Android Studio, VSCode, IntelliJ etc.), Mine is TurboC++ 😂,just kidding.</p>
         </li>
 
         <li className="mb-4">
@@ -29,11 +31,11 @@ const ExamplesPage = () => {
         </li>
       </ol>
 
-      <blockquote className="border-l-4 border-blue-500 pl-4 italic text-gray-600 dark:text-gray-300 my-8 bg-blue-50 dark:bg-blue-900/20 p-4 rounded-r-md">
+      <Callout variant="info">
         <p>
           <strong>Note:</strong> For passkey authentication you need to setup a web server and configure it with your domain and you might use mine for testing purpose for android only but for iOS you need to setup your own(Apple Policy Sucks so much).
         </p>
-      </blockquote>
+      </Callout>
 
       <h2 className="text-2xl font-semibold mt-10 mb-4">What's New in the Example App</h2>
       <p className="mb-4">
@@ -66,7 +68,7 @@ return !isGmsAvailable
   initiallyExpanded: true,
 );`}
       />
-      <p className="mb-6 text-sm text-gray-600 dark:text-gray-300">
+      <p className="mb-6 text-sm text-muted-foreground">
         The viewer collapses nested sections, highlights keys/values, and offers a one-tap “Copy JSON” action—handy when debugging responses from Google ID tokens, passkeys, or masked password credentials.
       </p>
 
@@ -211,7 +213,7 @@ try {
           href="https://github.com/Djsmk123/flutter_credential_manager_compose/tree/main/example"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center px-6 py-3 bg-blue-500 dark:bg-blue-600 text-white dark:text-gray-100 rounded-md transition-all duration-200 hover:bg-blue-600 dark:hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-500/20 dark:hover:shadow-blue-600/20"
+          className="inline-flex items-center justify-center px-6 py-3 bg-primary text-primary-foreground rounded-lg transition-all duration-200 hover:bg-primary/90 shadow-glow"
         >
           View Full Example on GitHub
         </a>
