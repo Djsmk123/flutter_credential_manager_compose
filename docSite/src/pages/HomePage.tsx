@@ -2,13 +2,14 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Fingerprint, KeyRound, ShieldCheck, Smartphone, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import CodeBlock from '@/components/CodeBlock';
+import { LATEST_VERSION, packageVersions } from '@/lib/package-info';
 
 const features = [
   {
     icon: ShieldCheck,
     title: 'Secure Storage',
     description:
-      'Leverages platform-specific secure storage mechanisms (Keychain on iOS, Keystore on Android) to keep data safe.',
+      'Built on each platform\'s native credential store: Jetpack Credential Manager on Android, Keychain and AutoFill on iOS, and the Credential Management API on the web.',
     accent: 'text-blue-500 bg-blue-500/10',
   },
   {
@@ -20,7 +21,7 @@ const features = [
   {
     icon: Smartphone,
     title: 'Cross Platform',
-    description: 'One unified Dart API for both iOS and Android, handling platform differences automatically.',
+    description: 'One unified Dart API for Android, iOS and Web, handling platform differences automatically.',
     accent: 'text-emerald-500 bg-emerald-500/10',
   },
   {
@@ -40,17 +41,17 @@ const HomePage = () => {
 
         <div className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
           <Sparkles className="h-3.5 w-3.5" />
-          v3.0.1 is now available
+          v{LATEST_VERSION} is now available
         </div>
 
-        <h1 className="text-3xl font-extrabold leading-tight tracking-tighter md:text-5xl lg:leading-[1.1]">
+        <h1 className="!mb-0 text-3xl font-extrabold leading-tight tracking-tighter md:text-5xl lg:leading-[1.1]">
           Secure Credential Management <br className="hidden sm:inline" />
           for <span className="gradient-text">Flutter Applications</span>
         </h1>
 
         <p className="max-w-[750px] text-lg text-muted-foreground sm:text-xl">
           A powerful, easy-to-use plugin for managing user credentials in Flutter.
-          Securely store, retrieve, and manage passwords, passkeys, and Google sign-in.
+          Securely store, retrieve, and manage passwords, passkeys, and Google sign-in on Android, iOS and Web.
         </p>
 
         <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center md:w-auto">
@@ -66,7 +67,7 @@ const HomePage = () => {
 
         <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
           <span className="flex items-center gap-1.5">
-            <ShieldCheck className="h-4 w-4 text-primary" /> Android &amp; iOS
+            <ShieldCheck className="h-4 w-4 text-primary" /> Android, iOS &amp; Web
           </span>
           <span className="flex items-center gap-1.5">
             <KeyRound className="h-4 w-4 text-primary" /> Passkeys (FIDO2)
@@ -120,6 +121,37 @@ final credentials = await credentialManager.getCredentials();
 // Sign out / clear state
 await credentialManager.logout();`}
           />
+        </div>
+      </section>
+
+      {/* Packages */}
+      <section>
+        <h2 className="!mt-0 !border-0 !pb-0">Federated packages</h2>
+        <p className="text-muted-foreground">
+          Depend on <code>credential_manager</code>; the platform implementations are pulled in for you.
+        </p>
+        <div className="mt-6 overflow-hidden rounded-xl border border-border">
+          {packageVersions.map((pkg) => (
+            <div
+              key={pkg.name}
+              className="flex flex-col gap-1 border-b border-border px-5 py-4 last:border-0 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div>
+                <a
+                  href={`https://pub.dev/packages/${pkg.name}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-sm font-semibold text-primary hover:underline"
+                >
+                  {pkg.name}
+                </a>
+                <p className="!mt-0.5 text-sm text-muted-foreground">{pkg.role}</p>
+              </div>
+              <span className="w-fit rounded-full border border-border bg-muted px-2.5 py-0.5 font-mono text-xs">
+                v{pkg.version}
+              </span>
+            </div>
+          ))}
         </div>
       </section>
 

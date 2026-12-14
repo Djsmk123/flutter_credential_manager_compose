@@ -13,7 +13,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    --primary: 217 91% 60%;
+    --primary: 238 76% 58%;
     --primary-foreground: 210 40% 98%;
 
     --secondary: 210 40% 96.1%;
@@ -30,9 +30,9 @@
 
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 217 91% 60%;
+    --ring: 238 76% 58%;
 
-    --brand-glow-1: 217 91% 60%;
+    --brand-glow-1: 238 76% 58%;
     --brand-glow-2: 262 83% 68%;
 
     --radius: 0.5rem;
@@ -59,7 +59,7 @@
     --popover: 222.2 47.4% 11.2%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 213 94% 68%;
+    --primary: 234 89% 74%;
     --primary-foreground: 222.2 47.4% 11.2%;
 
     --secondary: 217.2 32.6% 17.5%;
@@ -76,9 +76,9 @@
 
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 213 94% 68%;
+    --ring: 234 89% 74%;
 
-    --brand-glow-1: 213 94% 68%;
+    --brand-glow-1: 234 89% 74%;
     --brand-glow-2: 262 83% 74%;
 
     --sidebar-background: 222.2 47.4% 11.2%;
@@ -240,6 +240,19 @@ pre[class*="language-"] {
 
 .prose a {
   @apply text-primary no-underline hover:underline font-medium decoration-primary/30 underline-offset-4 transition-all;
+}
+
+.prose a.bg-primary,
+.prose a[class*="bg-primary"] {
+  @apply text-primary-foreground no-underline hover:no-underline;
+}
+
+/* Inline code: drop the typography plugin's literal backticks */
+.prose code::before,
+.prose code::after,
+:not(pre) > code::before,
+:not(pre) > code::after {
+  content: none !important;
 }
 
 .prose strong {

@@ -12,6 +12,7 @@ export interface SearchSection {
 // so there's no build-time content pipeline to source this from automatically.
 const sectionsByPath: Record<string, SearchSection[]> = {
   '/': [
+    { text: 'Federated packages' },
     { text: 'Secure Storage' },
     { text: 'Biometric Auth' },
     { text: 'Cross Platform' },
@@ -47,6 +48,8 @@ const sectionsByPath: Record<string, SearchSection[]> = {
     { text: 'Platform Support' },
   ],
   '/api-reference': [
+    { text: 'CredentialException codes' },
+    { text: 'Packages' },
     { text: 'CredentialManager' },
     { text: 'PasswordCredential' },
     { text: 'PublicKeyCredential' },

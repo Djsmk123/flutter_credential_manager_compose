@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import CodeBlock from "@/components/CodeBlock";
 const FaqPage = () => {
  
@@ -169,7 +170,7 @@ if (credentialManager.isSupportedPlatform) {
           </div>
           <div className="border-t border-gray-200 dark:border-gray-700 px-4 py-5 sm:px-6">
             <p className="text-sm text-gray-500 dark:text-gray-400 font-mono">
-              We welcome contributions to improve the functionality and documentation of this package. Please see our <a href="/contributing" className="text-blue-600 hover:text-blue-800">contributing guide</a> for guidelines on how to submit improvements and bug fixes.
+              We welcome contributions to improve the functionality and documentation of this package. Please see our <Link to="/contributing" className="text-blue-600 hover:text-blue-800">contributing guide</Link> for guidelines on how to submit improvements and bug fixes.
             </p>
           </div>
         </div>
