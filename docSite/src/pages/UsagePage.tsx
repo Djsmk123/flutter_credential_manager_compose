@@ -67,7 +67,7 @@ if (!credentialManager.isGmsAvailable) {
       <h2 className="text-2xl font-semibold mt-8 mb-4">Password Based Credentials</h2>
 
       <p className="mb-4">
-        Mechanism of storing and retrieving password based credentials in Android uses native APIs of <a href="https://developer.android.com/jetpack/androidx/releases/credentials" className="text-primary hover:underline">Credential Manager</a> and for iOS it uses autofill service which use keychain to store the credentials. On Web, <code>savePasswordCredentials</code>/<code>getPasswordCredentials</code> use the browser's <a href="https://developer.mozilla.org/en-US/docs/Web/API/Credential_Management_API" className="text-primary hover:underline">Credential Management API</a> directly; the unified <code>getCredentials(fetchOptions: ...)</code> call does not fetch password credentials on Web (only passkeys and Google Sign-In).
+        Mechanism of storing and retrieving password based credentials in Android uses native APIs of <a href="https://developer.android.com/jetpack/androidx/releases/credentials" className="text-primary hover:underline">Credential Manager</a> and for iOS it uses autofill service which use keychain to store the credentials. On Web, <code>savePasswordCredentials</code> uses the browser's <a href="https://developer.mozilla.org/en-US/docs/Web/API/Credential_Management_API" className="text-primary hover:underline">Credential Management API</a>. The <code>CredentialManager</code> Dart API does not retrieve password credentials on Web: <code>getCredentials</code> returns only passkeys and Google Sign-In there.
       </p>
 
       <h3 className="text-xl font-semibold mt-6 mb-3">Android</h3>

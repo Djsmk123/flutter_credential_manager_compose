@@ -17,7 +17,7 @@ const MigrationPage = () => {
             <h2 className="text-xl font-bold mb-4">Password Credentials</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <h3 className="font-medium text-sm mb-2 text-destructive">V1 Code</h3>
+                <h3 className="font-medium text-sm mb-2 text-red-600 dark:text-red-400">V1 Code</h3>
                 <CodeBlock 
                   language="dart"
                   code={`// Save password credentials
@@ -68,7 +68,7 @@ if (credential.passwordCredential != null) {
             <h2 className="text-xl font-bold mb-4">Passkey Credentials</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <h3 className="font-medium text-sm mb-2 text-destructive">V1 Code</h3>
+                <h3 className="font-medium text-sm mb-2 text-red-600 dark:text-red-400">V1 Code</h3>
                 <CodeBlock
                   language="dart"
                   code={`// Save passkey credentials
@@ -115,7 +115,7 @@ if (credentials.publicKeyCredential != null) {
             <h2 className="text-xl font-bold mb-4">Google Sign-In Credentials</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <h3 className="font-medium text-sm mb-2 text-destructive">V1 Code</h3>
+                <h3 className="font-medium text-sm mb-2 text-red-600 dark:text-red-400">V1 Code</h3>
                 <CodeBlock
                   language="dart"
                   code={`// Save Google credentials

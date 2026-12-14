@@ -4,7 +4,7 @@ import { packageVersions } from '@/lib/package-info';
 
 const methods: { name: string; platforms: string; description: string }[] = [
   { name: 'init()', platforms: 'All', description: 'Initializes the plugin. Takes preferImmediatelyAvailableCredentials and an optional googleClientId (required for Google Sign-In).' },
-  { name: 'savePasswordCredentials()', platforms: 'All', description: 'Saves a username/password pair to the platform credential store.' },
+  { name: 'savePasswordCredentials()', platforms: 'Android, Web', description: 'Saves a username/password pair to the platform credential store. Throws CredentialException 103 on iOS, where passwords are handled by AutoFill.' },
   { name: 'savePasskeyCredentials()', platforms: 'All', description: 'Creates a passkey from CredentialCreationOptions and returns a PublicKeyCredential.' },
   { name: 'getCredentials()', platforms: 'All', description: 'Retrieves passkey, password and Google credentials according to passKeyOption and fetchOptions.' },
   { name: 'prepareCredentials()', platforms: 'Android 14+', description: 'Prefetches a matching credential request so the next getCredentials() call resolves faster. Returns false where unsupported.' },
@@ -79,7 +79,7 @@ const ApiReferencePage = () => {
           <tbody>
             {methods.map((m) => (
               <tr key={m.name}>
-                <td className={`${td} whitespace-nowrap font-mono text-[13px] font-semibold`}>{m.name}</td>
+                <td className={`${td} break-words font-mono text-[13px] font-semibold sm:whitespace-nowrap`}>{m.name}</td>
                 <td className={`${td} text-muted-foreground`}>{m.platforms}</td>
                 <td className={td}>{m.description}</td>
               </tr>

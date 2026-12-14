@@ -141,7 +141,7 @@ await credentialManager.logout();`}
                   href={`https://pub.dev/packages/${pkg.name}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-sm font-semibold text-primary hover:underline"
+                  className="[overflow-wrap:anywhere] font-mono text-sm font-semibold text-primary hover:underline"
                 >
                   {pkg.name}
                 </a>
